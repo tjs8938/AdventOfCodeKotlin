@@ -1,5 +1,5 @@
 package AdventOfCodeKotlin.framework
 
-class Example(val input: String, val expected: String) {
+class Example(val expected: String, val input: String) {
 
 }

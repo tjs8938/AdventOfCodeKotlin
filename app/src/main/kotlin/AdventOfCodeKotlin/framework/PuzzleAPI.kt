@@ -1,7 +1,29 @@
 package AdventOfCodeKotlin.framework
 
-interface PuzzleAPI {
-    fun get(params: ParamProvider, user: User): String
+abstract class PuzzleAPI(val params: ParamProvider) {
 
-    fun post(answer: String, part: Int, params: ParamProvider, user: User)
+    val cache = PuzzleCache(params)
+
+    fun get(user: User, part: Int): String {
+        var input = cache.getInput(user, part)
+        if (input == null) {
+            input = getInternal(user, part)
+            cache.setInput(input, part, user)
+        }
+        return input
+    }
+
+    abstract fun getInternal(user: User, part: Int): String
+
+    fun post(answer: String, part: Int, user: User): String {
+        var response = cache.getResponse(answer, part, user)
+        if (response == null) {
+            response = postInternal(answer, part, user)
+            cache.setResponse(answer, part, response, user)
+        }
+        return response
+    }
+
+    abstract fun postInternal(answer: String, part: Int, user: User): String
+
 }

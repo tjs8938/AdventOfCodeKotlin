@@ -2,7 +2,11 @@ package AdventOfCodeKotlin.framework
 
 import java.time.Instant
 
-abstract class Puzzle(val params: ParamProvider, val api: PuzzleAPI) {
+abstract class Puzzle(val api: PuzzleAPI) {
+
+    var funcPart1: ((String) -> String?)? = null
+    var funcPart2: ((String) -> String?)? = null
+    var funcPart3: ((String) -> String?)? = null
 
     val examples = mutableMapOf<Int, MutableList<Example>>()
 
@@ -10,35 +14,22 @@ abstract class Puzzle(val params: ParamProvider, val api: PuzzleAPI) {
         examples.getOrPut(part, ::mutableListOf).add(example)
     }
 
-    fun get(user: User): String {
-        return api.get(params, user)
+    fun get(user: User, part: Int): String {
+        return api.get(user, part)
     }
-
 
     fun post(answer: String, part: Int, user: User) {
-        api.post(answer, part, params, user)
-    }
-
-    fun part1(input: String): String {
-        return ""
-    }
-
-    fun part2(input: String): String {
-        return ""
-    }
-
-    fun part3(input: String): String {
-        return ""
+        api.post(answer, part, user)
     }
 
     fun execute() {
-        println(params)
-        executePart(1, ::part1)
-        executePart(2, ::part2)
-        executePart(3, ::part3)
+        println(api.params)
+        funcPart1?.let { executePart(1, it) }
+        funcPart2?.let { executePart(2, it) }
+        funcPart3?.let { executePart(3, it) }
     }
 
-    fun executePart(part: Int, solver: (String) -> String) {
+    fun executePart(part: Int, solver: (String) -> String?) {
         println("Solving Part $part")
         examples[part]?.forEachIndexed { index, example ->
             val answer = solver.invoke(example.input)
@@ -48,23 +39,25 @@ abstract class Puzzle(val params: ParamProvider, val api: PuzzleAPI) {
             }
         }
         User.users(userType()).forEach { user ->
-            println("User $user")
+            println("User ${user.getUserId()}")
             solver.let {
                 val startTime = Instant.now()
-                val answer = it.invoke(get(user))
+                val answer = it.invoke(get(user, part))
+                if (answer?.isEmpty() ?: true) {
+                    return@let
+                }
                 println(
                     "Answer $answer - calculated in ${
                         Instant.now().toEpochMilli() - startTime.toEpochMilli()
                     } ms"
                 )
-                post(answer, part, user)
+                post(answer!!, part, user)
             }
         }
 
     }
 
-    abstract fun <T : User> userType() : Class<T>
-
+    abstract fun userType() : Class<out User>
 }
 
 
