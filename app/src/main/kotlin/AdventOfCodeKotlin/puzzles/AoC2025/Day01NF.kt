@@ -16,54 +16,56 @@ class Day01NF : AoCPuzzle(2025, 1) {
         funcPart2 = ::part2
     }
 
-        fun part1(input: String): String? {
-            var position = 50
-            var zeroCount = 0
-            input.getAsString().forEach {
-                val direction = it[0]
-                val distance = it.substring(1).toInt()
-                position += if (direction == 'L') {
-                    -distance
-                } else {
-                    distance
-                }
-                position = position.mod(100)
-                if (position == 0) {
-                    zeroCount++
-                }
+    fun part1(input: String): String? {
+        var position = 50
+        var zeroCount = 0
+        input.getAsString().forEach {
+            val direction = it[0]
+            val distance = it.substring(1).toInt()
+            position += if (direction == 'L') {
+                -distance
+            } else {
+                distance
             }
-            return zeroCount.toString()
-        }
-
-        fun part2(input: String): String? {
-            var position = 50
-            var zeroCount = 0
-            input.getAsString().forEach {
-                val direction = it[0]
-                val distance = it.substring(1).toInt()
-                val lastPosition = position
-                position += if (direction == 'L') {
-                    -distance
-                } else {
-                    distance
-                }
-                if ((lastPosition > 0 && position < 0) || (lastPosition < 0 && position > 0) || (position == 0)) {
-                    zeroCount++
-                }
-                zeroCount += abs(position / 100)
-                position = position.mod(100)
-
+            position = position.mod(100)
+            if (position == 0) {
+                zeroCount++
             }
-            return zeroCount.toString()
         }
+        return zeroCount.toString()
+    }
+
+    fun part2(input: String): String? {
+        var position = 50
+        var zeroCount = 0
+        input.getAsString().forEach {
+            val direction = it[0]
+            val distance = it.substring(1).toInt()
+            val lastPosition = position
+            position += if (direction == 'L') {
+                -distance
+            } else {
+                distance
+            }
+            if ((lastPosition > 0 && position < 0) || (lastPosition < 0 && position > 0) || (position == 0)) {
+                zeroCount++
+            }
+            zeroCount += abs(position / 100)
+            position = position.mod(100)
+
+        }
+        return zeroCount.toString()
+    }
 }
 
 
 fun main() {
     val puzzle = Day01NF()
 
-    puzzle.addExample(1, Example("3",
-        """
+    puzzle.addExample(
+        1, Example(
+            "3",
+            """
             L68
             L30
             R48
@@ -74,10 +76,14 @@ fun main() {
             L99
             R14
             L82
-        """.trimIndent()))
+        """.trimIndent()
+        )
+    )
 
-    puzzle.addExample(2, Example("6",
-        """
+    puzzle.addExample(
+        2, Example(
+            "6",
+            """
             L68
             L30
             R48
@@ -88,6 +94,8 @@ fun main() {
             L99
             R14
             L82
-        """.trimIndent()))
+        """.trimIndent()
+        )
+    )
     Day01NF().execute()
 }

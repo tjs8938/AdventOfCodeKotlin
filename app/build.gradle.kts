@@ -15,6 +15,8 @@ plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     application
     kotlin("jvm") version "2.2.21"
+    kotlin("plugin.serialization") version "2.2.21"
+
 }
 
 repositories {
@@ -26,6 +28,7 @@ repositories {
 dependencies {
     // Align versions of all Kotlin components
     implementation(platform("org.jetbrains.kotlin:kotlin-bom"))
+
 
     // Use the Kotlin JDK 8 standard library.
     implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
@@ -50,6 +53,7 @@ dependencies {
 
     implementation("org.jetbrains.kotlinx:multik-core:0.2.3")
     implementation("org.jetbrains.kotlinx:multik-default:0.2.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.1")
 }
 
 application {
