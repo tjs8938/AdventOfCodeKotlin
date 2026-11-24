@@ -19,6 +19,10 @@ enum class Direction(val dy: Int, val dx: Int) {
         return loc.first + dy to loc.second + dx
     }
 
+    operator fun plus(dir: Direction): Pair<Int, Int> {
+        return dir.dy + dy to dir.dx + dx
+    }
+
     operator fun times(mult: Int): Pair<Int, Int> {
         return dy * mult to dx * mult
     }

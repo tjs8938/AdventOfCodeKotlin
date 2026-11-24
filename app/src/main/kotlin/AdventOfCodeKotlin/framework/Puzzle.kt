@@ -4,9 +4,11 @@ import java.time.Instant
 
 abstract class Puzzle(val api: PuzzleAPI) {
 
-    var funcPart1: ((String) -> String?)? = null
-    var funcPart2: ((String) -> String?)? = null
-    var funcPart3: ((String) -> String?)? = null
+    var funcPart1: ((String) -> String)? = null
+    var funcPart2: ((String) -> String)? = null
+    var funcPart3: ((String) -> String)? = null
+
+    var additionalData = mutableMapOf<String, Any>()
 
     val examples = mutableMapOf<Int, MutableList<Example>>()
 
@@ -32,11 +34,14 @@ abstract class Puzzle(val api: PuzzleAPI) {
     fun executePart(part: Int, solver: (String) -> String?) {
         println("Solving Part $part")
         examples[part]?.forEachIndexed { index, example ->
+            val puzzleData = this.additionalData
+            example.additionalData?.let { this.additionalData = it }
             val answer = solver.invoke(example.input)
             println("Example $index is $answer")
             if (answer != example.expected) {
                 error("Example $index failed: expected '${example.expected}' but got '$answer'")
             }
+            this.additionalData = puzzleData
         }
         User.users(userType()).forEach { user ->
             println("User ${user.getUserId()}")
@@ -58,6 +63,22 @@ abstract class Puzzle(val api: PuzzleAPI) {
     }
 
     abstract fun userType() : Class<out User>
+
+    fun isDebugEnabled(): Boolean {
+        return additionalData["debug"] as? Boolean ?: false
+    }
+
+    fun debug(output: Any) {
+        if (isDebugEnabled()) {
+            print(output)
+        }
+    }
+
+    fun debugln(output: Any = "") {
+        if (isDebugEnabled()) {
+            println(output)
+        }
+    }
 }
 
 

@@ -16,7 +16,7 @@ class Day01NF : AoCPuzzle(2025, 1) {
         funcPart2 = ::part2
     }
 
-    fun part1(input: String): String? {
+    fun part1(input: String): String {
         var position = 50
         var zeroCount = 0
         input.getAsString().forEach {
@@ -35,7 +35,7 @@ class Day01NF : AoCPuzzle(2025, 1) {
         return zeroCount.toString()
     }
 
-    fun part2(input: String): String? {
+    fun part2(input: String): String {
         var position = 50
         var zeroCount = 0
         input.getAsString().forEach {

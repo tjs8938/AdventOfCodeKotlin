@@ -127,6 +127,9 @@ class EverybodyCodesAPI(params: ParamProvider) : PuzzleAPI(params) {
                 response.body?.string()!!
             } else {
                 println("Request failed with status: ${response.code}")
+                if (response.code!! >= 400) {
+                    throw Exception(response.message)
+                }
                 response.message
             }
         }

@@ -1,6 +1,5 @@
 package AdventOfCodeKotlin.puzzles.AoC2025
 
-import AdventOfCodeKotlin.framework.Example
 import AdventOfCodeKotlin.framework.adventofcode.AoCPuzzle
 import AdventOfCodeKotlin.util.Point2d
 
@@ -84,7 +83,7 @@ class Day12NewFramework : AoCPuzzle(2025, 12) {
         funcPart1 = ::part1
     }
 
-    fun part1(input: String): String? {
+    fun part1(input: String): String {
         // Alternative implementation for part 1 if needed
         val inputBlocks = input.split("\n\n")
         val regionStrings = inputBlocks.last().lines()

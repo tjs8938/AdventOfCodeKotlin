@@ -18,7 +18,7 @@ class Quest01NF : EverybodyCodesPuzzle(3, 1) {
         funcPart3 = ::part3
     }
 
-    fun part1(input: String): String? {
+    fun part1(input: String): String {
 
         val scales = input.lines().map { Scale.fromInput(it) }
 
@@ -28,7 +28,7 @@ class Quest01NF : EverybodyCodesPuzzle(3, 1) {
         return result.toString()
     }
 
-    fun part2(input: String): String? {
+    fun part2(input: String): String {
 
         val scales = input.lines().map { Scale.fromInput(it) }
         val maxShine = scales.maxOf { it.shine() }
@@ -37,7 +37,7 @@ class Quest01NF : EverybodyCodesPuzzle(3, 1) {
         return result.toString()
     }
 
-    fun part3(input: String): String? {
+    fun part3(input: String): String {
 
         val scales = input.lines().map { Scale.fromInput(it) }
         val groups = scales.groupBy { scale ->

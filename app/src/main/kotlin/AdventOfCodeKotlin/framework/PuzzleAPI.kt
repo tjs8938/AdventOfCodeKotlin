@@ -18,9 +18,15 @@ abstract class PuzzleAPI(val params: ParamProvider) {
     fun post(answer: String, part: Int, user: User): String {
         var response = cache.getResponse(answer, part, user)
         if (response == null) {
-            response = postInternal(answer, part, user)
-            cache.setResponse(answer, part, response, user)
+            try {
+                response = postInternal(answer, part, user)
+                cache.setResponse(answer, part, response, user)
+            } catch (e: Exception) {
+                println("Error posting answer: ${e.message}")
+                throw e
+            }
         }
+        println(response)
         return response
     }
 
