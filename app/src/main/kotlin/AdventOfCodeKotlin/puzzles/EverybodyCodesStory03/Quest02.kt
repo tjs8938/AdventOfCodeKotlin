@@ -2,7 +2,7 @@ package AdventOfCodeKotlin.puzzles.EverybodyCodesStory03
 
 import AdventOfCodeKotlin.framework.Example
 import AdventOfCodeKotlin.framework.everybodycodes.EverybodyCodesPuzzle
-import AdventOfCodeKotlin.util.Direction
+import AdventOfCodeKotlin.util.OldDirection
 import AdventOfCodeKotlin.util.Point2d
 
 class Quest02 : EverybodyCodesPuzzle(3, 2) {
@@ -17,7 +17,7 @@ class Quest02 : EverybodyCodesPuzzle(3, 2) {
         val visited = mutableSetOf(start)
 
         var currentPoint = start
-        var currentDir = Direction.NORTH
+        var currentDir = OldDirection.NORTH
         var stepCount = 0
 
         while (currentPoint !in end) {
@@ -35,7 +35,7 @@ class Quest02 : EverybodyCodesPuzzle(3, 2) {
         return stepCount.toString()
     }
 
-    abstract class NextStep(start: Point2d, val directionList: List<Direction>) {
+    abstract class NextStep(start: Point2d, val directionList: List<OldDirection>) {
 
         var currentPoint = start
         var directionCounter = 0
@@ -53,14 +53,14 @@ class Quest02 : EverybodyCodesPuzzle(3, 2) {
     }
 
     class Part2NextStep(start: Point2d) :
-        NextStep(start, listOf(Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST))
+        NextStep(start, listOf(OldDirection.NORTH, OldDirection.EAST, OldDirection.SOUTH, OldDirection.WEST))
 
     class Part3NextStep(start: Point2d) : NextStep(
         start, listOf(
-            Direction.NORTH, Direction.NORTH, Direction.NORTH,
-            Direction.EAST, Direction.EAST, Direction.EAST,
-            Direction.SOUTH, Direction.SOUTH, Direction.SOUTH,
-            Direction.WEST, Direction.WEST, Direction.WEST
+            OldDirection.NORTH, OldDirection.NORTH, OldDirection.NORTH,
+            OldDirection.EAST, OldDirection.EAST, OldDirection.EAST,
+            OldDirection.SOUTH, OldDirection.SOUTH, OldDirection.SOUTH,
+            OldDirection.WEST, OldDirection.WEST, OldDirection.WEST
         )
     )
 
@@ -78,7 +78,7 @@ class Quest02 : EverybodyCodesPuzzle(3, 2) {
         val visited = mutableSetOf(start)
         visited.addAll(vocalBones)
 
-        val surroundingVocalBones = vocalBones.flatMap { Direction.entries.map { dir -> it + dir } }.toMutableSet()
+        val surroundingVocalBones = vocalBones.flatMap { OldDirection.entries.map { dir -> it + dir } }.toMutableSet()
         surroundingVocalBones.remove(start)
         surroundingVocalBones.removeAll(vocalBones)
         testForEnclosure(visited, start, surroundingVocalBones.toMutableList(), surroundingVocalBones)
@@ -99,9 +99,9 @@ class Quest02 : EverybodyCodesPuzzle(3, 2) {
             val surroundingPointOccupation = mutableListOf<Boolean>()
             val emptyAdjacentPoints = mutableListOf<Point2d>()
             var circlingPoint = currentPoint
-            circlingPoint += Direction.SOUTH
-            circlingPoint += Direction.WEST
-            Direction.entries.forEach { dir ->
+            circlingPoint += OldDirection.SOUTH
+            circlingPoint += OldDirection.WEST
+            OldDirection.entries.forEach { dir ->
                 repeat(2) {
                     circlingPoint += dir
                     surroundingPointOccupation.add(circlingPoint in visited)
@@ -157,14 +157,14 @@ class Quest02 : EverybodyCodesPuzzle(3, 2) {
         emptyAdjacentPoints: MutableList<Point2d>,
         surroundingVocalBones: MutableSet<Point2d>
     ) {
-        val outsidePoint = visited.filter { it.x == currentPoint.x }.maxBy { it.y } + Direction.SOUTH
+        val outsidePoint = visited.filter { it.x == currentPoint.x }.maxBy { it.y } + OldDirection.SOUTH
 
         // Search the potentially-blocked points to see if they're truly blocked
         while (emptyAdjacentPoints.isNotEmpty()) {
             val testPoint = emptyAdjacentPoints.removeAt(0)
             val reachablePoints = mutableSetOf(testPoint)
             while (outsidePoint !in reachablePoints) {
-                val nextSteps = reachablePoints.flatMap { Direction.entries.map { dir -> it + dir } }
+                val nextSteps = reachablePoints.flatMap { OldDirection.entries.map { dir -> it + dir } }
                     .filter { it !in visited && it !in reachablePoints }
                 if (nextSteps.isEmpty()) {
                     // Couldn't reach the outside, this group must be blocked off

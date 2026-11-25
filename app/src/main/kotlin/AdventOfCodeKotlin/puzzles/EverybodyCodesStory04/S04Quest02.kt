@@ -3,8 +3,7 @@ package AdventOfCodeKotlin.puzzles.EverybodyCodes2026
 import AdventOfCodeKotlin.framework.Example
 import AdventOfCodeKotlin.framework.everybodycodes.EverybodyCodesPuzzle
 import AdventOfCodeKotlin.framework.getAsString
-import AdventOfCodeKotlin.util.Direction
-import kotlin.div
+import AdventOfCodeKotlin.util.OldDirection
 
 private class S04Quest02 : EverybodyCodesPuzzle(4, 2) {
     init {
@@ -71,7 +70,7 @@ private class S04Quest02 : EverybodyCodesPuzzle(4, 2) {
     fun part2(input: String): String {
         val sparkballs = getSparkballLights(input)
         val fireflies = sparkballs
-            .flatMap { sparkball -> Direction.entries.map { it + sparkball}}
+            .flatMap { sparkball -> OldDirection.entries.map { it + sparkball}}
             .filterNot { it in sparkballs }
             .toSet()
 
@@ -81,7 +80,7 @@ private class S04Quest02 : EverybodyCodesPuzzle(4, 2) {
     fun part3(input: String): String {
         val sparkballs = getSparkballLights3(input)
         val fireflies = sparkballs
-            .flatMap { sparkball -> Direction.entries.map { it + sparkball}}
+            .flatMap { sparkball -> OldDirection.entries.map { it + sparkball}}
             .filterNot { it in sparkballs }
             .toSet()
 

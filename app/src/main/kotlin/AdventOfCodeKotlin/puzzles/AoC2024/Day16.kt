@@ -3,7 +3,7 @@ package AdventOfCodeKotlin.puzzles.AoC2024
 import AdventOfCodeKotlin.oldframework.ExamplePuzzle
 import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
-import AdventOfCodeKotlin.util.Direction
+import AdventOfCodeKotlin.util.OldDirection
 import AdventOfCodeKotlin.util.Graph
 import AdventOfCodeKotlin.util.Graph.Companion.buildGraph
 import AdventOfCodeKotlin.util.Mover
@@ -13,7 +13,7 @@ import java.util.PriorityQueue
 class Day16 {
     companion object {
 
-        class MazeState(position: Pair<Int, Int>, direction: Direction, val cost: Int, maze: Graph<Char, Node<Char>>, val previous: MazeState? = null) :
+        class MazeState(position: Pair<Int, Int>, direction: OldDirection, val cost: Int, maze: Graph<Char, Node<Char>>, val previous: MazeState? = null) :
             Mover<Char, Node<Char>>(position, direction, maze), Comparable<MazeState> {
             override fun compareTo(other: MazeState): Int {
                 return cost.compareTo(other.cost)
@@ -28,12 +28,12 @@ class Day16 {
             val endNode = maze.filterValues { it.value == 'E' }.values.first()
             val end = endNode.y to endNode.x
             var current = startNode.y to startNode.x
-            var dir = Direction.EAST
+            var dir = OldDirection.EAST
 
             val mazeStates = PriorityQueue(listOf(MazeState(current, dir, 0, maze)))
             val bestStates = mutableMapOf((current to dir) to 0)
 
-            fun addState(loc: Pair<Int, Int>, dir: Direction, cost: Int) {
+            fun addState(loc: Pair<Int, Int>, dir: OldDirection, cost: Int) {
                 if (bestStates.getOrDefault(loc to dir, Int.MAX_VALUE) > cost) {
                     bestStates[loc to dir] = cost
                     mazeStates.add(MazeState(loc, dir, cost, maze))
@@ -68,12 +68,12 @@ class Day16 {
             val endNode = maze.filterValues { it.value == 'E' }.values.first()
             val end = endNode.y to endNode.x
             var current = startNode.y to startNode.x
-            var dir = Direction.EAST
+            var dir = OldDirection.EAST
 
             val mazeStates = PriorityQueue(listOf(MazeState(current, dir, 0, maze)))
             val bestStates = mutableMapOf((current to dir) to 0)
 
-            fun addState(loc: Pair<Int, Int>, dir: Direction, cost: Int, previous: MazeState) {
+            fun addState(loc: Pair<Int, Int>, dir: OldDirection, cost: Int, previous: MazeState) {
                 if (bestStates.getOrDefault(loc to dir, Int.MAX_VALUE) >= cost) {
                     bestStates[loc to dir] = cost
                     mazeStates.add(MazeState(loc, dir, cost, maze, previous))

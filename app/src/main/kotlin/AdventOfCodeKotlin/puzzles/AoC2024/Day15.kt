@@ -3,7 +3,7 @@ package AdventOfCodeKotlin.puzzles.AoC2024
 import AdventOfCodeKotlin.oldframework.ExamplePuzzle
 import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
-import AdventOfCodeKotlin.util.Direction
+import AdventOfCodeKotlin.util.OldDirection
 
 class Day15 {
     companion object {
@@ -14,7 +14,7 @@ class Day15 {
             val initY = map.indexOfFirst { '@' in it }
             val initX = map[initY].indexOf('@')
 
-            fun tryMove(position: Pair<Int, Int>, dir: Direction): Boolean {
+            fun tryMove(position: Pair<Int, Int>, dir: OldDirection): Boolean {
                 val nextPos = dir + position
                 val nextValue = map[nextPos.first][nextPos.second]
                 if (nextValue == '.' || (nextValue == 'O' && tryMove(nextPos, dir))) {
@@ -29,7 +29,7 @@ class Day15 {
 
             var position = initY to initX
             moveInput.filterNot { it == '\n' }.forEach { move ->
-                val dir = Direction.fromChar(move)
+                val dir = OldDirection.fromChar(move)
                 if (tryMove(position, dir)) {
                     position = dir + position
                 }
@@ -64,7 +64,7 @@ class Day15 {
             val initY = map.indexOfFirst { '@' in it }
             val initX = map[initY].indexOf('@')
 
-            fun moveHorizontal(position: Pair<Int, Int>, dir: Direction): Boolean {
+            fun moveHorizontal(position: Pair<Int, Int>, dir: OldDirection): Boolean {
 
                 val nextPos = dir + position
                 val nextValue = map[nextPos.first][nextPos.second]
@@ -78,27 +78,27 @@ class Day15 {
                 return false
             }
 
-            fun tryMoveVertical(position: Pair<Int, Int>, dir: Direction): Boolean {
+            fun tryMoveVertical(position: Pair<Int, Int>, dir: OldDirection): Boolean {
                 val nextPos = dir + position
                 val nextValue = map[nextPos.first][nextPos.second]
                 return when(nextValue) {
                     '.' -> true
-                    '[' -> tryMoveVertical(nextPos, dir) && tryMoveVertical(Direction.EAST + nextPos, dir)
-                    ']' -> tryMoveVertical(nextPos, dir) && tryMoveVertical(Direction.WEST + nextPos, dir)
+                    '[' -> tryMoveVertical(nextPos, dir) && tryMoveVertical(OldDirection.EAST + nextPos, dir)
+                    ']' -> tryMoveVertical(nextPos, dir) && tryMoveVertical(OldDirection.WEST + nextPos, dir)
                     else -> false
                 }
             }
 
-            fun moveVertical(position: Pair<Int, Int>, dir: Direction): Boolean {
+            fun moveVertical(position: Pair<Int, Int>, dir: OldDirection): Boolean {
                 if (tryMoveVertical(position, dir)) {
                     val nextPos = dir + position
                     val nextValue = map[nextPos.first][nextPos.second]
                     if (nextValue == '[') {
                         moveVertical(nextPos, dir)
-                        moveVertical(Direction.EAST + nextPos, dir)
+                        moveVertical(OldDirection.EAST + nextPos, dir)
                     } else if (nextValue == ']') {
                         moveVertical(nextPos, dir)
-                        moveVertical(Direction.WEST + nextPos, dir)
+                        moveVertical(OldDirection.WEST + nextPos, dir)
                     }
 
                     val current = map[position.first][position.second]
@@ -114,8 +114,8 @@ class Day15 {
 
             var position = initY to initX
             moveInput.filterNot { it == '\n' }.forEach { c ->
-                val dir = Direction.fromChar(c)
-                if (dir == Direction.NORTH || dir == Direction.SOUTH) {
+                val dir = OldDirection.fromChar(c)
+                if (dir == OldDirection.NORTH || dir == OldDirection.SOUTH) {
                     if (moveVertical(position, dir)) {
                         position = dir + position
                     }

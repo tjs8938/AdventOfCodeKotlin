@@ -3,14 +3,11 @@ package AdventOfCodeKotlin.puzzles.EverybodyCodes2026
 import AdventOfCodeKotlin.framework.Example
 import AdventOfCodeKotlin.framework.everybodycodes.EverybodyCodesPuzzle
 import AdventOfCodeKotlin.framework.getAsGrid
-import AdventOfCodeKotlin.framework.getAsString
-import AdventOfCodeKotlin.util.Direction
+import AdventOfCodeKotlin.util.OldDirection
 import AdventOfCodeKotlin.util.Point2d
-import java.lang.Math.pow
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.listOf
-import kotlin.math.pow
 
 private class Quest05 : EverybodyCodesPuzzle(2026, 5) {
     init {
@@ -41,7 +38,7 @@ private class Quest05 : EverybodyCodesPuzzle(2026, 5) {
         grid[start] = '#'
 
         val queue = mutableSetOf<Point2d>()
-        val surrounding = Direction.entries.flatMap { dir ->
+        val surrounding = OldDirection.entries.flatMap { dir ->
             listOf(
                 start + dir,
                 start + dir + dir.turnRight()
@@ -52,7 +49,7 @@ private class Quest05 : EverybodyCodesPuzzle(2026, 5) {
             val current = queue.first()
             queue.remove(current)
 
-            val surrounding = Direction.entries.flatMap { dir ->
+            val surrounding = OldDirection.entries.flatMap { dir ->
                 listOf(
                     current + dir,
                     current + dir + dir.turnRight()
@@ -92,7 +89,7 @@ private class Quest05 : EverybodyCodesPuzzle(2026, 5) {
         val land = grid.filter { it.value == '#' }
         land.forEach { (point, _) ->
 
-            val neighboring = Direction.entries.flatMap { dir ->
+            val neighboring = OldDirection.entries.flatMap { dir ->
                 listOf(
                     point + dir,
                     point + dir + dir.turnRight()
@@ -108,7 +105,7 @@ private class Quest05 : EverybodyCodesPuzzle(2026, 5) {
             val current = queue.first()
             queue.remove(current)
 
-            val surrounding = Direction.entries.flatMap { dir ->
+            val surrounding = OldDirection.entries.flatMap { dir ->
                 listOf(
                     current + dir,
                     current + dir + dir.turnRight()
@@ -140,7 +137,7 @@ private class Quest05 : EverybodyCodesPuzzle(2026, 5) {
     }
 
     private fun findTrees(grid: MutableMap<Point2d, Char>) {
-        val treePattern = Direction.entries.flatMap { dir ->
+        val treePattern = OldDirection.entries.flatMap { dir ->
             val right90 = dir.turnRight()
             val right180 = right90.turnRight()
             val moves = listOf(
@@ -175,7 +172,7 @@ private class Quest05 : EverybodyCodesPuzzle(2026, 5) {
             val newTrees = grid
                 .filter { it.value == '#' }
                 .filter { (point, _) ->
-                    val surrounding = Direction.entries.flatMap { dir ->
+                    val surrounding = OldDirection.entries.flatMap { dir ->
                         listOf(
                             point + dir,
                             point + dir + dir.turnRight()

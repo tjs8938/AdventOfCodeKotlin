@@ -3,10 +3,8 @@ package AdventOfCodeKotlin.puzzles.EverybodyCodes2026
 import AdventOfCodeKotlin.framework.Example
 import AdventOfCodeKotlin.framework.everybodycodes.EverybodyCodesPuzzle
 import AdventOfCodeKotlin.framework.getAsString
-import AdventOfCodeKotlin.util.Direction
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.system.exitProcess
 
 private class S04Quest03 : EverybodyCodesPuzzle(4, 3) {
     init {

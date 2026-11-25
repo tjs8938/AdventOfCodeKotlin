@@ -3,7 +3,7 @@ package AdventOfCodeKotlin.puzzles.AoC2024
 import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
 import AdventOfCodeKotlin.util.Adjacent.Companion.buildRouteTable
-import AdventOfCodeKotlin.util.Direction
+import AdventOfCodeKotlin.util.OldDirection
 import AdventOfCodeKotlin.util.Graph.Companion.buildGraph
 import AdventOfCodeKotlin.util.Node
 import kotlin.math.abs
@@ -30,14 +30,14 @@ class Day20 {
 
             val candidates = graph.keys.flatMap {
                 val goodPairs = mutableListOf<List<Pair<Int, Int>>>()
-                val nextEast = Direction.EAST + it
-                val secondEast = Direction.EAST + nextEast
+                val nextEast = OldDirection.EAST + it
+                val secondEast = OldDirection.EAST + nextEast
                 if (nextEast !in graph && secondEast in graph) {
                     goodPairs.add(listOf(it, secondEast))
                 }
 
-                val nextSouth = Direction.SOUTH + it
-                val secondSouth = Direction.SOUTH + nextSouth
+                val nextSouth = OldDirection.SOUTH + it
+                val secondSouth = OldDirection.SOUTH + nextSouth
                 if (nextSouth !in graph && secondSouth in graph) {
                     goodPairs.add(listOf(it, secondSouth))
                 }

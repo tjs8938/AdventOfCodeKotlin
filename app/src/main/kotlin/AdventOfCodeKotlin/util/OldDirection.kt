@@ -1,6 +1,6 @@
 package AdventOfCodeKotlin.util
 
-enum class Direction(val dy: Int, val dx: Int) {
+enum class OldDirection(val dy: Int, val dx: Int) {
     NORTH(-1, 0),
     EAST(0, 1),
     SOUTH(1, 0),
@@ -11,7 +11,7 @@ enum class Direction(val dy: Int, val dx: Int) {
         return this.first + other.first to this.second + other.second
     }
 
-    operator fun Pair<Int, Int>.plus(dir: Direction): Pair<Int, Int> {
+    operator fun Pair<Int, Int>.plus(dir: OldDirection): Pair<Int, Int> {
         return this.first + dir.dy to this.second + dir.dx
     }
 
@@ -19,7 +19,7 @@ enum class Direction(val dy: Int, val dx: Int) {
         return loc.first + dy to loc.second + dx
     }
 
-    operator fun plus(dir: Direction): Pair<Int, Int> {
+    operator fun plus(dir: OldDirection): Pair<Int, Int> {
         return dir.dy + dy to dir.dx + dx
     }
 
@@ -27,7 +27,7 @@ enum class Direction(val dy: Int, val dx: Int) {
         return dy * mult to dx * mult
     }
 
-    fun turnRight(): Direction {
+    fun turnRight(): OldDirection {
         return when (this) {
             NORTH -> EAST
             EAST -> SOUTH
@@ -36,7 +36,7 @@ enum class Direction(val dy: Int, val dx: Int) {
         }
     }
 
-    fun turnLeft(): Direction {
+    fun turnLeft(): OldDirection {
         return when (this) {
             NORTH -> WEST
             WEST -> SOUTH
@@ -46,7 +46,7 @@ enum class Direction(val dy: Int, val dx: Int) {
     }
 
     companion object {
-        fun fromChar(c: Char): Direction {
+        fun fromChar(c: Char): OldDirection {
             return when (c) {
                 '^' -> NORTH
                 '>' -> EAST

@@ -1,6 +1,6 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodes2025
 
-import AdventOfCodeKotlin.util.Direction
+import AdventOfCodeKotlin.util.OldDirection
 import AdventOfCodeKotlin.util.Graph
 import AdventOfCodeKotlin.util.Graph.Companion.buildGraph
 import AdventOfCodeKotlin.util.Node
@@ -221,7 +221,7 @@ class Quest17 {
                 Comparable<Path> {
 
                 fun nextSteps(volcanoPos: Pair<Int, Int>, graph: Graph<Char, IntNode>): List<Path> {
-                    return Direction.entries.mapNotNull { dir ->
+                    return OldDirection.entries.mapNotNull { dir ->
                         val newPos = dir + pos
                         if (graph.containsKey(newPos)) {
                             val newTime = time + graph[newPos]!!.intValue
