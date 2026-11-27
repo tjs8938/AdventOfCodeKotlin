@@ -1,10 +1,9 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodes2025
 
 import AdventOfCodeKotlin.util.Adjacent.Companion.buildRouteTable
-import AdventOfCodeKotlin.util.Graph.Companion.buildGraph
+import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 import AdventOfCodeKotlin.util.Node
 import kotlin.math.ceil
-import kotlin.math.floor
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 

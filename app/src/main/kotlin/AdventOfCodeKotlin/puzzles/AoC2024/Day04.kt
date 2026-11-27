@@ -4,7 +4,7 @@ import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
 import AdventOfCodeKotlin.puzzles.AoC2022.plus
 import AdventOfCodeKotlin.util.Node
-import AdventOfCodeKotlin.util.Graph.Companion.buildGraph
+import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 
 class Day04 {
     companion object {

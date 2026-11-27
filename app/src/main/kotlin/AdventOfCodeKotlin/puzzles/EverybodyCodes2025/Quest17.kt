@@ -1,23 +1,14 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodes2025
 
+import AdventOfCodeKotlin.util.IntNode
 import AdventOfCodeKotlin.util.OldDirection
-import AdventOfCodeKotlin.util.Graph
-import AdventOfCodeKotlin.util.Graph.Companion.buildGraph
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldGraph
+import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 import java.util.PriorityQueue
 import kotlin.math.ceil
 
 class Quest17 {
     companion object {
-
-        class IntNode(x: Int, y: Int, c: Char) : Node<Char>(x, y, c) {
-            val pos: Pair<Int, Int> = y to x
-            val intValue: Int = if (c.isDigit()) {
-                c.digitToInt()
-            } else {
-                0
-            }
-        }
 
         fun part1() {
             val input = """
@@ -66,7 +57,7 @@ class Quest17 {
         }
 
         private fun damageInDisc(
-            graph: Graph<Char, IntNode>,
+            graph: OldGraph<Char, IntNode>,
             start: IntNode,
             innerRadius: Int = 0,
             outerRadius: Int = 10
@@ -220,7 +211,7 @@ class Quest17 {
             class Path(val pos: Pair<Int, Int>, val time: Int, val closestToVolcano: Int, val checkpoints: Int) :
                 Comparable<Path> {
 
-                fun nextSteps(volcanoPos: Pair<Int, Int>, graph: Graph<Char, IntNode>): List<Path> {
+                fun nextSteps(volcanoPos: Pair<Int, Int>, graph: OldGraph<Char, IntNode>): List<Path> {
                     return OldDirection.entries.mapNotNull { dir ->
                         val newPos = dir + pos
                         if (graph.containsKey(newPos)) {
@@ -436,7 +427,7 @@ class Quest17 {
         }
 
         private fun printVisited(
-            graph: Graph<Char, IntNode>,
+            graph: OldGraph<Char, IntNode>,
             visited: List<MutableSet<Pair<Pair<Int, Int>, Int>>>
         ) {
             val red = "\u001b[31m"

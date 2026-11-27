@@ -19,7 +19,7 @@ abstract class User : HashMap<String, String>() {
                     "tsheppard@solutechnology.com",
                     "53616c7465645f5f88525f19441248d515e897fc9164c444c03d2bf6c2b4217c429ff6a3c8c6d4e71c82e1f7318865c19e9954b5b708e5545e19e5ae3b506d1c"
                 ),
-                EverybodyCodesUser("tjs8938@gmail.com", "32", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjAxMSwic2VlZCI6MzIsImJhZGdlcyI6IixudWxsLCIsInR5cGUiOiIwIiwiaWF0IjoxNzk1MTEzMjQwLCJleHAiOjE3OTU3MTgwNDB9.vI50YuDXIKezcZZGFDHg86G6RQWiagd2YfzLMlZ4ByY"),
+                EverybodyCodesUser("tjs8938@gmail.com", "32", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjAxMSwic2VlZCI6MzIsImJhZGdlcyI6IixudWxsLCIsInR5cGUiOiIwIiwiaWF0IjoxNzk1NzkwMTk5LCJleHAiOjE3OTkyNDYxOTl9.NvMbFhuDZdxBAH0-K9oqwbV0dKfSp97wuSZ_RXGbfHE"),
                 EverybodyCodesUser("sheppard.thomas,j", "24", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OTEzNiwic2VlZCI6MjQsImJhZGdlcyI6IixudWxsLCIsInR5cGUiOiIwIiwiaWF0IjoxNzk1MjA4MTM5LCJleHAiOjE3OTU4MTI5Mzl9.LYyuVlR91SHabr4KN9gBUbA-i31qgKfHgCYUr1UY5wk")
             )
         }

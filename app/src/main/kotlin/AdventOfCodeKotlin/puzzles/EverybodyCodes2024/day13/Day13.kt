@@ -1,7 +1,7 @@
 package year2024.day13
 
 import AdventOfCodeKotlin.util.Node
-import AdventOfCodeKotlin.util.Graph
+import AdventOfCodeKotlin.util.OldGraph
 import java.util.PriorityQueue
 import kotlin.math.abs
 import kotlin.math.min
@@ -66,7 +66,7 @@ class Day13 {
             val queue = PriorityQueue<Path>()
             val bestDistance = mutableMapOf<Platform, Int>()
 
-            Graph.buildGraph(input,
+            OldGraph.buildGraph(input,
                 { x, y, label -> Platform(x, y, label) },
                 { it != '#' },
                 mapOf
@@ -146,7 +146,7 @@ class Day13 {
             val queue = PriorityQueue<Path>()
             val bestDistance = mutableMapOf<Platform, Int>()
 
-            Graph.buildGraph(input,
+            OldGraph.buildGraph(input,
                 { x, y, label -> Platform(x, y, label) },
                 { it != '#' },
                 mapOf
@@ -436,7 +436,7 @@ class Day13 {
             val queue = PriorityQueue<Path>()
             val bestDistance = mutableMapOf<Platform, Int>()
 
-            Graph.buildGraph(input,
+            OldGraph.buildGraph(input,
                 { x, y, label -> Platform(x, y, label) },
                 { it != '#' },
                 mapOf

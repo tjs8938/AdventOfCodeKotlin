@@ -6,7 +6,7 @@ import AdventOfCodeKotlin.oldframework.Runner
 import AdventOfCodeKotlin.util.OldDirection
 import AdventOfCodeKotlin.util.Mover
 import AdventOfCodeKotlin.util.Node
-import AdventOfCodeKotlin.util.Graph.Companion.buildGraph
+import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 
 class Day06 {
     companion object {

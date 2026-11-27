@@ -1,7 +1,6 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodesStory02
 
-import AdventOfCodeKotlin.util.Graph.Companion.buildGraph
-import AdventOfCodeKotlin.util.ModularArithmetic
+import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 import AdventOfCodeKotlin.util.Node
 
 fun main(args: Array<String>) {

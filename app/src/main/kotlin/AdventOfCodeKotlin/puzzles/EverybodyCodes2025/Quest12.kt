@@ -1,6 +1,6 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodes2025
 
-import AdventOfCodeKotlin.util.Graph.Companion.buildGraph
+import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 import AdventOfCodeKotlin.util.Node
 
 class Quest12 {

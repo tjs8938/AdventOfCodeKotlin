@@ -1,6 +1,6 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodes2025
 
-import AdventOfCodeKotlin.util.Graph.Companion.buildGraph
+import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 import AdventOfCodeKotlin.util.MemoizedFunction
 import AdventOfCodeKotlin.util.MemoizedFunction.Companion.memoize
 import AdventOfCodeKotlin.util.Node

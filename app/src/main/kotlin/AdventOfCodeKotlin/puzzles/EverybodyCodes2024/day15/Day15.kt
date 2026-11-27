@@ -2,7 +2,7 @@ package year2024.day15
 
 import AdventOfCodeKotlin.util.Adjacent
 import AdventOfCodeKotlin.util.Node
-import AdventOfCodeKotlin.util.Graph
+import AdventOfCodeKotlin.util.OldGraph
 
 fun main() {
     Day15.part1()
@@ -42,7 +42,7 @@ class Day15 {
                 ###########################################
             """.trimIndent().split("\n").map { it.toList() }
 
-            val allNodes = Graph.buildGraph(input,
+            val allNodes = OldGraph.buildGraph(input,
                 ::Node, { it != '#' })
 
             val start = allNodes.entries.first { it.value.y == 0 }.value
@@ -132,7 +132,7 @@ class Day15 {
                 #####################################################################################
             """.trimIndent().split("\n").map { it.toList() }
 
-            val allNodes = Graph.buildGraph(input,
+            val allNodes = OldGraph.buildGraph(input,
                 ::Node, { it != '#' && it != '~' })
 
             val start = allNodes.entries.first { it.value.y == 0 }.value
@@ -243,7 +243,7 @@ class Day15 {
                 ###############################################################################################################################################################################################################################################################
             """.trimIndent().split("\n").map { it.toList() }
 
-            val allNodes = Graph.buildGraph(input,
+            val allNodes = OldGraph.buildGraph(input,
                 ::Node, { it != '#' && it != '~' })
 
             val start = allNodes.entries.first { it.value.y == 0 }.value

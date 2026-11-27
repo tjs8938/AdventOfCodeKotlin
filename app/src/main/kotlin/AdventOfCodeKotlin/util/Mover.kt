@@ -2,7 +2,7 @@ package AdventOfCodeKotlin.util
 
 import AdventOfCodeKotlin.puzzles.AoC2022.plus
 
-open class Mover<V, T: Node<V>>(var loc: Pair<Int, Int>, var dir: OldDirection, val graph: Graph<V, T>? = null) {
+open class Mover<V, T: Node<V>>(var loc: Pair<Int, Int>, var dir: OldDirection, val graph: OldGraph<V, T>? = null) {
     fun move(dir: OldDirection, count: Int = 1) {
         loc += (dir * count)
     }

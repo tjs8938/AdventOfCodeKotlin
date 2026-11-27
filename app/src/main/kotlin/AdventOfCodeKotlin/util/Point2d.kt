@@ -1,6 +1,9 @@
 package AdventOfCodeKotlin.util
 
-class Point2d(val x: Long, val y: Long) {
+open class Point2d(val x: Long, val y: Long) {
+
+    constructor(x: Int, y: Int) : this(x.toLong(), y.toLong())
+
     operator fun plus(other: Point2d) = Point2d(x + other.x, y + other.y)
     operator fun plus(dir: OldDirection) = Point2d(x + dir.dx, y + dir.dy)
 

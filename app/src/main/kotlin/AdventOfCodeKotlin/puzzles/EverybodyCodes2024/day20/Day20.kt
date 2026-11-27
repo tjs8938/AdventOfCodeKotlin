@@ -2,7 +2,7 @@ package AdventOfCodeKotlin.puzzles.EverybodyCodes2024.day20
 
 import AdventOfCodeKotlin.util.Adjacent
 import AdventOfCodeKotlin.util.Node
-import AdventOfCodeKotlin.util.Graph.Companion.buildGraph
+import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 
 fun main() {
 //    Day20.part1()

@@ -4,8 +4,8 @@ import AdventOfCodeKotlin.puzzles.EverybodyCodesStory02.Quest01.Companion.part1
 import AdventOfCodeKotlin.puzzles.EverybodyCodesStory02.Quest01.Companion.part2
 import AdventOfCodeKotlin.puzzles.EverybodyCodesStory02.Quest01.Companion.part3
 import AdventOfCodeKotlin.util.Combinatorics
-import AdventOfCodeKotlin.util.Graph
-import AdventOfCodeKotlin.util.Graph.Companion.buildGraph
+import AdventOfCodeKotlin.util.OldGraph
+import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 import AdventOfCodeKotlin.util.Node
 import kotlin.math.max
 
@@ -55,7 +55,7 @@ class Quest01 {
         private fun destForToss(
             tossSlot: Int,
             boardHeight: Int,
-            grid: Graph<Char, Node<Char>>,
+            grid: OldGraph<Char, Node<Char>>,
             line: String
         ): Int {
             var current = -1 to (tossSlot * 2)
