@@ -6,7 +6,7 @@ import AdventOfCodeKotlin.oldframework.Runner
 import AdventOfCodeKotlin.util.OldDirection
 import AdventOfCodeKotlin.util.OldGraph
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
-import AdventOfCodeKotlin.util.Mover
+import AdventOfCodeKotlin.util.OldMover
 import AdventOfCodeKotlin.util.Node
 import java.util.PriorityQueue
 
@@ -14,7 +14,7 @@ class Day16 {
     companion object {
 
         class MazeState(position: Pair<Int, Int>, direction: OldDirection, val cost: Int, maze: OldGraph<Char, Node<Char>>, val previous: MazeState? = null) :
-            Mover<Char, Node<Char>>(position, direction, maze), Comparable<MazeState> {
+            OldMover<Char, Node<Char>>(position, direction, maze), Comparable<MazeState> {
             override fun compareTo(other: MazeState): Int {
                 return cost.compareTo(other.cost)
             }

@@ -4,7 +4,7 @@ import AdventOfCodeKotlin.oldframework.ExamplePuzzle
 import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
 import AdventOfCodeKotlin.util.OldDirection
-import AdventOfCodeKotlin.util.Mover
+import AdventOfCodeKotlin.util.OldMover
 import AdventOfCodeKotlin.util.Node
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 
@@ -15,7 +15,7 @@ class Day06 {
 
             var start: Node<Char>? = null
             val graph = buildGraph(input, ::Node, { it != '#' }, mapOf('^' to { _, node -> start = node }))
-            val guard = Mover(start!!.y to start!!.x, OldDirection.NORTH, graph)
+            val guard = OldMover(start!!.y to start!!.x, OldDirection.NORTH, graph)
 
             val visited = mutableSetOf(guard.loc)
             while (true) {
@@ -38,7 +38,7 @@ class Day06 {
             var start: Node<Char>? = null
             val graph = buildGraph(input, ::Node, { it != '#' }, mapOf('^' to { _, node -> start = node }))
 
-            val unblockedGuard = Mover(start!!.y to start!!.x, OldDirection.NORTH, graph)
+            val unblockedGuard = OldMover(start!!.y to start!!.x, OldDirection.NORTH, graph)
 
             val unblockedVisited = mutableSetOf(unblockedGuard.loc)
             while (true) {
@@ -56,7 +56,7 @@ class Day06 {
             val allKeys = unblockedVisited.filter { it != start!!.y to start!!.x }
             allKeys.forEach { location ->
 
-                val guard = Mover(start!!.y to start!!.x, OldDirection.NORTH, graph)
+                val guard = OldMover(start!!.y to start!!.x, OldDirection.NORTH, graph)
 
                 val temp = graph.remove(location)!!
 

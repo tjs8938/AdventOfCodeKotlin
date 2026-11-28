@@ -1,5 +1,6 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodes2026
 
+import AdventOfCodeKotlin.framework.Example
 import AdventOfCodeKotlin.framework.everybodycodes.EverybodyCodesPuzzle
 
 private class Quest10 : EverybodyCodesPuzzle(2026, 10) {
@@ -16,5 +17,21 @@ private class Quest10 : EverybodyCodesPuzzle(2026, 10) {
 
 fun main() {
     val puzzle = Quest10()
+
+
+    puzzle.addExample(1, Example("29",
+        """
+            ###########
+            #####.#####
+            ###.....###
+            ##.......##
+            ##.>>.<<.##
+            #v...>...v#
+            ##...v...##
+            ##.......##
+            ###.....###
+            #####.#####
+            ###########
+        """.trimIndent()))
     puzzle.execute()
 }
