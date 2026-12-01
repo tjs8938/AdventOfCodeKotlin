@@ -1,8 +1,7 @@
 package year2024.day14
 
-import AdventOfCodeKotlin.util.Adjacent
+import AdventOfCodeKotlin.util.OldAdjacent
 import AdventOfCodeKotlin.util.Node3d
-import kotlin.math.abs
 
 fun main() {
     Day14.part1()
@@ -125,7 +124,7 @@ class Day14 {
                 }
             }
 
-            val routeTable = Adjacent.buildRouteTable(leaves.toList())
+            val routeTable = OldAdjacent.buildRouteTable(leaves.toList())
 
             println(visited.filter { it.value.y == 0 && it.value.z == 0 }.values.minOf { trunk ->
                 leaves.sumOf { leaf ->

@@ -3,8 +3,8 @@ package AdventOfCodeKotlin.puzzles.AoC2024
 import AdventOfCodeKotlin.oldframework.ExamplePuzzle
 import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
-import AdventOfCodeKotlin.util.Adjacent
-import AdventOfCodeKotlin.util.Adjacent.Companion.buildRouteTable
+import AdventOfCodeKotlin.util.OldAdjacent
+import AdventOfCodeKotlin.util.OldAdjacent.Companion.buildRouteTable
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 import AdventOfCodeKotlin.util.Node
 
@@ -24,11 +24,11 @@ class Day10 {
         fun part2(puzzle: PuzzleInputProvider): Any {
             val input = puzzle.getAsGrid()
             val graph = buildGraph(input, ::Node)
-            val condition = { src: Adjacent, dest: Adjacent ->
+            val condition = { src: OldAdjacent, dest: OldAdjacent ->
                 (src as Node<Char>).value.code + 1 == (dest as Node<Char>).value.code
             }
 
-            var toProcess: List<Adjacent> = graph.values.filter { it.value == '0' }.toList()
+            var toProcess: List<OldAdjacent> = graph.values.filter { it.value == '0' }.toList()
 
             repeat(9) {
                 toProcess = toProcess.flatMap { start ->
@@ -42,11 +42,11 @@ class Day10 {
         fun part1b(puzzle: PuzzleInputProvider): Any {
             val input = puzzle.getAsGrid()
             val graph = buildGraph(input, ::Node)
-            val condition = { src: Adjacent, dest: Adjacent ->
+            val condition = { src: OldAdjacent, dest: OldAdjacent ->
                 (src as Node<Char>).value.code + 1 == (dest as Node<Char>).value.code
             }
 
-            var toProcess: List<Pair<Adjacent, Adjacent>> = graph.values.filter { it.value == '0' }.map { it to it }
+            var toProcess: List<Pair<OldAdjacent, OldAdjacent>> = graph.values.filter { it.value == '0' }.map { it to it }
 
             repeat(9) {
                 toProcess = toProcess.flatMap { (trailhead, start) ->

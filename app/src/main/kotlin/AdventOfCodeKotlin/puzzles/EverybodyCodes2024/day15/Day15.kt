@@ -1,6 +1,6 @@
 package year2024.day15
 
-import AdventOfCodeKotlin.util.Adjacent
+import AdventOfCodeKotlin.util.OldAdjacent
 import AdventOfCodeKotlin.util.Node
 import AdventOfCodeKotlin.util.OldGraph
 
@@ -46,7 +46,7 @@ class Day15 {
                 ::Node, { it != '#' })
 
             val start = allNodes.entries.first { it.value.y == 0 }.value
-            val routeTable = Adjacent.buildRouteTable(listOf(start))
+            val routeTable = OldAdjacent.buildRouteTable(listOf(start))
 
             println(allNodes.values.filter { it.value == 'H' }.minOf { routeTable[start]!![it]!! } * 2)
         }
@@ -137,7 +137,7 @@ class Day15 {
 
             val start = allNodes.entries.first { it.value.y == 0 }.value
             val herbs = allNodes.values.filter { it.value in ('A'..'Z') }
-            val routeTable = Adjacent.buildRouteTable(listOf(start).plus(herbs))
+            val routeTable = OldAdjacent.buildRouteTable(listOf(start).plus(herbs))
             var bestPath = Int.MAX_VALUE
             val collected = mutableSetOf<Char>()
 
@@ -258,7 +258,7 @@ class Day15 {
 
             val result = orders.sumOf { (start, order) ->
                 val herbs = allNodes.values.filter { it.value in order }.sortedBy { order.indexOf(it.value) }
-                val routeTable = Adjacent.buildRouteTable(listOf(start).plus(herbs))
+                val routeTable = OldAdjacent.buildRouteTable(listOf(start).plus(herbs))
 
                 var bestPath = Int.MAX_VALUE
                 val collected = mutableSetOf<Char>()

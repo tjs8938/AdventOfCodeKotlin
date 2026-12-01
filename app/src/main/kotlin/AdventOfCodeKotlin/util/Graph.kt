@@ -88,7 +88,7 @@ class Graph<V, T : Node<V>>(val width: Int, val height: Int) : HashMap<Point2d, 
 
 }
 
-open class Node<V>(val x: Int, val y: Int, val value: V) : Adjacent() {
+open class Node<V>(val x: Int, val y: Int, val value: V) : OldAdjacent() {
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true

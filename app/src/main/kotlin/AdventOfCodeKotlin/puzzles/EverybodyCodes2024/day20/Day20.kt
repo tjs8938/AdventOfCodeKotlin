@@ -1,6 +1,6 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodes2024.day20
 
-import AdventOfCodeKotlin.util.Adjacent
+import AdventOfCodeKotlin.util.OldAdjacent
 import AdventOfCodeKotlin.util.Node
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 
@@ -142,7 +142,7 @@ class Day20 {
             val nodeB = bTemp!!
             val nodeC = cTemp!!
 
-            val routeTable = Adjacent.buildRouteTable(listOf(nodeA, nodeB, nodeC, start))
+            val routeTable = OldAdjacent.buildRouteTable(listOf(nodeA, nodeB, nodeC, start))
             val cToEnd = routeTable[nodeC]!![start]!!
             val bToEnd = routeTable[nodeB]!![nodeC]!! + cToEnd
             val aToEnd = routeTable[nodeA]!![nodeB]!! + bToEnd

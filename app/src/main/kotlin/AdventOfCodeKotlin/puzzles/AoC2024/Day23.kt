@@ -4,14 +4,14 @@ import AdventOfCodeKotlin.oldframework.ExamplePuzzle
 import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
 import AdventOfCodeKotlin.puzzles.AoC2023.pop
-import AdventOfCodeKotlin.util.Adjacent
+import AdventOfCodeKotlin.util.OldAdjacent
 import AdventOfCodeKotlin.util.Combinatorics.Companion.combinations
 
 
 class Day23 {
     companion object {
 
-        class Computer(val label: String) : Adjacent(), Comparable<Computer> {
+        class Computer(val label: String) : OldAdjacent(), Comparable<Computer> {
             override fun compareTo(other: Computer): Int {
                 return label.compareTo(other.label)
             }

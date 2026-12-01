@@ -1,6 +1,6 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodes2025
 
-import AdventOfCodeKotlin.util.Adjacent.Companion.buildRouteTable
+import AdventOfCodeKotlin.util.OldAdjacent.Companion.buildRouteTable
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 import AdventOfCodeKotlin.util.Node
 import kotlin.math.ceil

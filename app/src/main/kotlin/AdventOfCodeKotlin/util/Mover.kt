@@ -1,6 +1,6 @@
 package AdventOfCodeKotlin.util
 
-open class Mover<V, T: Node<V>>(var loc: Point2d, var dir: Direction, val graph: Graph<V, T>? = null) {
+open class Mover<V, T: Node<V>>(var loc: Point2d, var dir: Direction, var graph: Graph<V, T>? = null) {
     fun move(dir: Direction, count: Long = 1) {
         loc += (dir * count)
     }
@@ -37,5 +37,9 @@ open class Mover<V, T: Node<V>>(var loc: Point2d, var dir: Direction, val graph:
 
     override fun toString(): String {
         return "Mover(loc=$loc, dir=$dir)"
+    }
+
+    fun turnAround() {
+        dir = dir.reverse()
     }
 }

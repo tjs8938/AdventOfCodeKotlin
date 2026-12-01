@@ -9,18 +9,18 @@ abstract class User : HashMap<String, String>() {
             return listOf(
                 AoCUser(
                     "tjs8938@gmail.com",
-                    "53616c7465645f5f56a04de4a2620d3e99c6b3acd58de706559f7a89fcdb5ffd18b91314013af3256cf4c731cb39dff7adaa2c8e48b9caade3f894f0a24f6da0"
+                    "53616c7465645f5f24aa7ecd55ba8a603fb6f3bdf900b6b6d10352e535e6f18c104d8b74387d8306e047f9bfb9b821931f88ec5b2b276818e511357c348f9df9"
                 ),
                 AoCUser(
                     "sheppard.thomas.j@gmail.com",
-                    "53616c7465645f5f8355eaaa973926c5e1a90e4a7efbbafa23819085acf854d389726fc55bb30a49f6a0371586a1110aa7db30e9044b74649bb5732738498d44"
+                    "53616c7465645f5f373cf529f593f485a7fcd798860f3574cebe405decf9ac9af6363501f06ff91150b041d4d32fdd63a4748986e508d830bf95848932c7b8dd"
                 ),
                 AoCAIUser(
                     "tsheppard@solutechnology.com",
-                    "53616c7465645f5f88525f19441248d515e897fc9164c444c03d2bf6c2b4217c429ff6a3c8c6d4e71c82e1f7318865c19e9954b5b708e5545e19e5ae3b506d1c"
+                    "53616c7465645f5f2442b3ab5fd1ac53458c249f9254a0583cece11e91a5ffc439bbd09e35dce56b61acc31f7ff620ce386e2f14a2eeca0d4b4e7ad35a8e96f6"
                 ),
-                EverybodyCodesUser("tjs8938@gmail.com", "32", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjAxMSwic2VlZCI6MzIsImJhZGdlcyI6IixudWxsLCIsInR5cGUiOiIwIiwiaWF0IjoxNzk1NzkwMTk5LCJleHAiOjE3OTkyNDYxOTl9.NvMbFhuDZdxBAH0-K9oqwbV0dKfSp97wuSZ_RXGbfHE"),
-                EverybodyCodesUser("sheppard.thomas,j", "24", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OTEzNiwic2VlZCI6MjQsImJhZGdlcyI6IixudWxsLCIsInR5cGUiOiIwIiwiaWF0IjoxNzk1MjA4MTM5LCJleHAiOjE3OTU4MTI5Mzl9.LYyuVlR91SHabr4KN9gBUbA-i31qgKfHgCYUr1UY5wk")
+                EverybodyCodesUser("tjs8938@gmail.com", "32", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjAxMSwic2VlZCI6MzIsImJhZGdlcyI6IixudWxsLCIsInR5cGUiOiIwIiwiaWF0IjoxNzk1ODc2MzQ3LCJleHAiOjE3OTkzMzIzNDd9.FeLmx2DW38-ystOm3NkqFcvuwMQjEBYhLrHae283cxo"),
+                EverybodyCodesUser("sheppard.thomas,j", "24", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OTEzNiwic2VlZCI6MjQsImJhZGdlcyI6IixudWxsLCIsInR5cGUiOiIwIiwiaWF0IjoxNzk1ODc2NDkzLCJleHAiOjE3OTkzMzI0OTN9.a8pDDIaP-0aCbPIqpCYgrZsVZnvPBPa-Rofb0o6CDd0")
             )
         }
 
