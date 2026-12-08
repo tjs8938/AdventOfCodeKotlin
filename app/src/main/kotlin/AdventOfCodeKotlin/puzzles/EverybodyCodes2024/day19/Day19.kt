@@ -1,7 +1,6 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodes2024.day19
 
-import AdventOfCodeKotlin.util.Node
-import AdventOfCodeKotlin.util.gcd
+import AdventOfCodeKotlin.util.OldNode
 
 fun main() {
     Day19.part1()
@@ -191,7 +190,7 @@ class Day19 {
 
             val nodes = cipherText.mapIndexed { y, chars ->
                 chars.mapIndexed { x, char ->
-                    Node(x, y, char)
+                    OldNode(x, y, char)
                 }.toMutableList()
             }.toMutableList()
 

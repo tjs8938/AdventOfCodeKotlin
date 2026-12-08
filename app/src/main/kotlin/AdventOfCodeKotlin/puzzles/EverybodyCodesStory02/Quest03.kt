@@ -1,7 +1,7 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodesStory02
 
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 
 fun main(args: Array<String>) {
     Quest03.part1()
@@ -623,16 +623,16 @@ class Quest03 {
                 223256114447117525116966742665741477446336719113256419773637853111937771117743419882399827669361471999699964886116528661364667444886283998257258881774554667113966225854255667934415223528144224741821551253112447394172338937998333477281778117449662777114665553282112885111991589883225529394883442853884588145559367745558289632221636691999442557443825395113478749553995416882691635445221851999889333446226717888333398886525253111635443225667886551581118774114968449281962444636633335337829995444552884854584221584282
             """.trimIndent().split("\n\n")
             val dieList = parseDieList(dieInput)
-            val track = buildGraph(trackInput.trim().split("\n").map { it.toCharArray().toList() }, ::Node)
+            val track = buildGraph(trackInput.trim().split("\n").map { it.toCharArray().toList() }, ::OldNode)
 
-            val visited = mutableSetOf<Node<Char>>()
+            val visited = mutableSetOf<OldNode<Char>>()
             dieList.forEach { it.roll() }
             var current = track.values.flatMap { t -> dieList.map { t to it }}.filter { it.first.value.toString().toInt() == it.second.currentFace() }.toSet()
             while (current.isNotEmpty()) {
                 visited.addAll(current.map { it.first })
                 dieList.forEach { it.roll() }
                 current = current.flatMap { (node, die) ->
-                    val result = node.getNeighborNodes().map { it as Node }.filter { it.value.toString().toInt() == die.currentFace() }.toMutableSet()
+                    val result = node.getNeighborNodes().map { it as OldNode }.filter { it.value.toString().toInt() == die.currentFace() }.toMutableSet()
                     if (node.value.toString().toInt() == die.currentFace()) {
                         result.add(node)
                     }

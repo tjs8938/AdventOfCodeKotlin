@@ -1,6 +1,6 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodes2025
 
-import AdventOfCodeKotlin.util.IntNode
+import AdventOfCodeKotlin.util.OldIntNode
 import AdventOfCodeKotlin.util.OldDirection
 import AdventOfCodeKotlin.util.OldGraph
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
@@ -45,9 +45,9 @@ class Quest17 {
                 3956899963331324538845582765644
             """.trimIndent().lines().map { it.toList() }
 
-            var tempStart: IntNode? = null
+            var tempStart: OldIntNode? = null
             val graph = buildGraph(
-                input, ::IntNode, callbacks = mapOf(
+                input, ::OldIntNode, callbacks = mapOf(
                     '@' to { _, node -> tempStart = node }
                 ))
             val start = tempStart!!
@@ -57,8 +57,8 @@ class Quest17 {
         }
 
         private fun damageInDisc(
-            graph: OldGraph<Char, IntNode>,
-            start: IntNode,
+            graph: OldGraph<Char, OldIntNode>,
+            start: OldIntNode,
             innerRadius: Int = 0,
             outerRadius: Int = 10
         ): Int = graph.filter { (pos, _) ->
@@ -174,9 +174,9 @@ class Quest17 {
                 56522635146816872716665456318623612536181111277127387821112575564852527177877332172814452224813246413
             """.trimIndent().lines().map { it.toList() }
 
-            var tempStart: IntNode? = null
+            var tempStart: OldIntNode? = null
             val graph = buildGraph(
-                input, ::IntNode, callbacks = mapOf(
+                input, ::OldIntNode, callbacks = mapOf(
                     '@' to { _, node -> tempStart = node }
                 ))
             val start = tempStart!!
@@ -211,7 +211,7 @@ class Quest17 {
             class Path(val pos: Pair<Int, Int>, val time: Int, val closestToVolcano: Int, val checkpoints: Int) :
                 Comparable<Path> {
 
-                fun nextSteps(volcanoPos: Pair<Int, Int>, graph: OldGraph<Char, IntNode>): List<Path> {
+                fun nextSteps(volcanoPos: Pair<Int, Int>, graph: OldGraph<Char, OldIntNode>): List<Path> {
                     return OldDirection.entries.mapNotNull { dir ->
                         val newPos = dir + pos
                         if (graph.containsKey(newPos)) {
@@ -391,10 +391,10 @@ class Quest17 {
                 7556686785748867575647458556788487455864747474565663374336353375634357355699976465645754673464374656575478675788848786458768446446645456566487444467567
             """.trimIndent().lines().map { it.toList() }
 
-            var tVolcano: IntNode? = null
-            var tStart: IntNode? = null
+            var tVolcano: OldIntNode? = null
+            var tStart: OldIntNode? = null
             val graph = buildGraph(
-                input, ::IntNode, callbacks = mapOf(
+                input, ::OldIntNode, callbacks = mapOf(
                     '@' to { _, node -> tVolcano = node },
                     'S' to { _, node -> tStart = node }
                 ))
@@ -427,7 +427,7 @@ class Quest17 {
         }
 
         private fun printVisited(
-            graph: OldGraph<Char, IntNode>,
+            graph: OldGraph<Char, OldIntNode>,
             visited: List<MutableSet<Pair<Pair<Int, Int>, Int>>>
         ) {
             val red = "\u001b[31m"

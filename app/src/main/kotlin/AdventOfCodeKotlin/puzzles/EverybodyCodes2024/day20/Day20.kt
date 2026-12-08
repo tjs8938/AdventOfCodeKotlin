@@ -1,7 +1,7 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodes2024.day20
 
 import AdventOfCodeKotlin.util.OldAdjacent
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 
 fun main() {
@@ -42,8 +42,8 @@ class Day20 {
                 #.++..++.+.++.+++.++.+.++..++.#
             """.trimIndent().split("\n").map { it.toList() }
 
-            var start: Node<Char>? = null
-            val graph = buildGraph(input, ::Node, { it != '#' },
+            var start: OldNode<Char>? = null
+            val graph = buildGraph(input, ::OldNode, { it != '#' },
                 mapOf('S' to { _, node -> start = node })
             )
 
@@ -123,13 +123,13 @@ class Day20 {
                 #############################################################################################################################################################
             """.trimIndent().split("\n").map { it.toList() }
 
-            data class State(val previous: Node<Char>, val current: Node<Char>, val alt: Int, val distance: Int, val checkpoints: Int)
+            data class State(val previous: OldNode<Char>, val current: OldNode<Char>, val alt: Int, val distance: Int, val checkpoints: Int)
 
-            var startTemp: Node<Char>? = null
-            var aTemp: Node<Char>? = null
-            var bTemp: Node<Char>? = null
-            var cTemp: Node<Char>? = null
-            val graph = buildGraph(input, ::Node, { it != '#' },
+            var startTemp: OldNode<Char>? = null
+            var aTemp: OldNode<Char>? = null
+            var bTemp: OldNode<Char>? = null
+            var cTemp: OldNode<Char>? = null
+            val graph = buildGraph(input, ::OldNode, { it != '#' },
                 mapOf(
                     'S' to { _, node -> startTemp = node },
                     'A' to { _, node -> aTemp = node },

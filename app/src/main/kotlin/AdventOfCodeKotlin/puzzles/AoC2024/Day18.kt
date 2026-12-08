@@ -4,7 +4,7 @@ import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
 import AdventOfCodeKotlin.util.OldAdjacent.Companion.buildRouteTable
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 
 class Day18 {
     companion object {
@@ -13,7 +13,7 @@ class Day18 {
             val asChars = MutableList(size) { MutableList(size) { '.' } }
             val input = puzzle.get().lines().map { it.split(",").map { it.trim().toInt() } }.map { it[0] to it[1] }
             input.subList(0, 1024).forEach { (x, y) -> asChars[y][x] = '#' }
-            val graph = buildGraph(asChars, ::Node, { it == '.' })
+            val graph = buildGraph(asChars, ::OldNode, { it == '.' })
             val routes = buildRouteTable(listOf((graph[0 to 0]!!)))
             return routes[graph[0 to 0]!!]!![graph[size - 1 to size - 1]!!]!!
         }
@@ -31,7 +31,7 @@ class Day18 {
                 knownGood++
                 input[knownGood].let { (x, y) -> asChars[y][x] = '#' }
 
-                val graph = buildGraph(asChars, ::Node, { it == '.' })
+                val graph = buildGraph(asChars, ::OldNode, { it == '.' })
                 val start = graph[0 to 0]!!
                 val end = graph[size - 1 to size - 1]!!
                 val routes = buildRouteTable(listOf(start))

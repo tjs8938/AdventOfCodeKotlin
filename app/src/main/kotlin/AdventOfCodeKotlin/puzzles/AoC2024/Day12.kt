@@ -4,7 +4,7 @@ import AdventOfCodeKotlin.oldframework.ExamplePuzzle
 import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 
 class Day12 {
     companion object {
@@ -16,10 +16,10 @@ class Day12 {
 
         private fun buildRegions(
             puzzle: PuzzleInputProvider
-        ): MutableList<Pair<Char, MutableSet<Node<Char>>>> {
-            val regions: MutableList<Pair<Char, MutableSet<Node<Char>>>> = mutableListOf()
+        ): MutableList<Pair<Char, MutableSet<OldNode<Char>>>> {
+            val regions: MutableList<Pair<Char, MutableSet<OldNode<Char>>>> = mutableListOf()
             val input = puzzle.getAsGrid()
-            val graph = buildGraph(input, ::Node)
+            val graph = buildGraph(input, ::OldNode)
             val remainingPlots = graph.values.toMutableList()
 
             while (remainingPlots.isNotEmpty()) {
@@ -30,7 +30,7 @@ class Day12 {
 
                 while (toProcess.isNotEmpty()) {
                     toProcess = toProcess.flatMap {
-                        it.neighbors.map { it as Node<Char> }
+                        it.neighbors.map { it as OldNode<Char> }
                             .filter { n -> n.value == type && n in remainingPlots }
                     }.toSet()
 

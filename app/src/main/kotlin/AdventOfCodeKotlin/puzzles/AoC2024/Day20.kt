@@ -5,7 +5,7 @@ import AdventOfCodeKotlin.oldframework.Runner
 import AdventOfCodeKotlin.util.OldAdjacent.Companion.buildRouteTable
 import AdventOfCodeKotlin.util.OldDirection
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 import kotlin.math.abs
 
 class Day20 {
@@ -14,10 +14,10 @@ class Day20 {
 
             val input = puzzle.getAsGrid()
 
-            var lateStart: Node<Char>? = null
-            var lateEnd: Node<Char>? = null
+            var lateStart: OldNode<Char>? = null
+            var lateEnd: OldNode<Char>? = null
             val graph = buildGraph(
-                input, ::Node, { it != '#' },
+                input, ::OldNode, { it != '#' },
                 mapOf('S' to { _, n -> lateStart = n }, 'E' to { _, n -> lateEnd = n })
             )
 
@@ -59,10 +59,10 @@ class Day20 {
         fun common(puzzle: PuzzleInputProvider, cheatSize: Int): Any {
             val input = puzzle.getAsGrid()
 
-            var lateStart: Node<Char>? = null
-            var lateEnd: Node<Char>? = null
+            var lateStart: OldNode<Char>? = null
+            var lateEnd: OldNode<Char>? = null
             val graph = buildGraph(
-                input, ::Node, { it != '#' },
+                input, ::OldNode, { it != '#' },
                 mapOf('S' to { _, n -> lateStart = n }, 'E' to { _, n -> lateEnd = n })
             )
 

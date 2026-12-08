@@ -3,7 +3,7 @@ package AdventOfCodeKotlin.puzzles.EverybodyCodes2025
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 import AdventOfCodeKotlin.util.MemoizedFunction
 import AdventOfCodeKotlin.util.MemoizedFunction.Companion.memoize
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 
 class Quest10 {
     companion object {
@@ -32,9 +32,9 @@ class Quest10 {
                 SSSSSSSSSSSSS.SSSSS.S
             """.trimIndent().lines().map { it.toList() }
             val TOTAL_MOVES = 4
-            var tempStart: Node<Char>? = null
+            var tempStart: OldNode<Char>? = null
             val graph = buildGraph(
-                input, ::Node,
+                input, ::OldNode,
                 callbacks = mapOf('D' to { _, n -> tempStart = n })
             )
             val start = tempStart!!
@@ -173,7 +173,7 @@ class Quest10 {
             var sheep = mutableSetOf<Pair<Int, Int>>()
             val hideouts = mutableSetOf<Pair<Int, Int>>()
             val graph = buildGraph(
-                input, ::Node,
+                input, ::OldNode,
                 callbacks = mapOf(
                     'D' to { _, n -> dragons.add(n.y to n.x) },
                     '#' to { _, n -> hideouts.add(n.y to n.x) },
@@ -226,7 +226,7 @@ class Quest10 {
             var sheep = mutableSetOf<Pair<Int, Int>>()
             val hideouts = mutableSetOf<Pair<Int, Int>>()
             val graph = buildGraph(
-                input, ::Node,
+                input, ::OldNode,
                 callbacks = mapOf(
                     'D' to { _, n -> dragons.add(n.y to n.x) },
                     '#' to { _, n -> hideouts.add(n.y to n.x) },

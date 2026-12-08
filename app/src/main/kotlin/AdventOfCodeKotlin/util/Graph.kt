@@ -1,13 +1,13 @@
 package AdventOfCodeKotlin.util
 
-class OldGraph<V, T : Node<V>>(val width: Int, val height: Int) : HashMap<Pair<Int, Int>, T>() {
+class OldGraph<V, T : OldNode<V>>(val width: Int, val height: Int) : HashMap<Pair<Int, Int>, T>() {
     companion object {
 
-        fun <V> cardinalNeighbor(a: Node<V>, b: Node<V>): Boolean {
+        fun <V> cardinalNeighbor(a: OldNode<V>, b: OldNode<V>): Boolean {
             return (a.x == b.x || a.y == b.y)
         }
 
-        fun <V, T : Node<V>> buildGraph(
+        fun <V, T : OldNode<V>> buildGraph(
             input: List<List<V>>,
             initialize: (Int, Int, V) -> T,
             includePredicate: (V) -> Boolean = { true },
@@ -48,12 +48,12 @@ class Graph<V, T : Node<V>>(val width: Int, val height: Int) : HashMap<Point2d, 
     companion object {
 
         fun <V> cardinalNeighbor(a: Node<V>, b: Node<V>): Boolean {
-            return (a.x == b.x || a.y == b.y)
+            return (a.loc.x == b.loc.x || a.loc.y == b.loc.y)
         }
 
         fun <V, T : Node<V>> buildGraph(
             input: List<List<V>>,
-            initialize: (Int, Int, V) -> T,
+            initialize: (Point2d, V) -> T,
             includePredicate: (V) -> Boolean = { true },
             callbacks: Map<V, (V, T) -> Unit> = mapOf(),
             neighborPredicate: (T, T) -> Boolean = ::cardinalNeighbor
@@ -63,7 +63,7 @@ class Graph<V, T : Node<V>>(val width: Int, val height: Int) : HashMap<Point2d, 
             input.forEachIndexed { rowIndex, row ->
                 row.forEachIndexed { colIndex, cell ->
                     if (includePredicate(cell)) {
-                        val node = initialize(colIndex, rowIndex, cell)
+                        val node = initialize(Point2d(colIndex, rowIndex), cell)
                         allNodes[Point2d(colIndex, rowIndex)] = node
                         allNodes[Point2d(colIndex - 1, rowIndex)]?.let {
                             if (neighborPredicate(node, it)) node.addNeighbor(it)
@@ -88,13 +88,39 @@ class Graph<V, T : Node<V>>(val width: Int, val height: Int) : HashMap<Point2d, 
 
 }
 
-open class Node<V>(val x: Int, val y: Int, val value: V) : OldAdjacent() {
+open class Node<V>(val loc: Point2d, val value: V) : Adjacent<Node<V>>() {
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
 
         other as Node<V>
+
+        if (loc != other.loc) return false
+
+        return true
+    }
+
+    override fun hashCode(): Int {
+        return loc.hashCode()
+    }
+
+    override fun toString(): String {
+        return "Node(x=${loc.x}, y=${loc.y}, label=$value)"
+    }
+
+    fun getNeighborNodes(): List<Node<V>> {
+        return neighbors.map { it }
+    }
+}
+
+open class OldNode<V>(val x: Int, val y: Int, val value: V) : OldAdjacent() {
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (javaClass != other?.javaClass) return false
+
+        other as OldNode<V>
 
         if (x != other.x) return false
         if (y != other.y) return false
@@ -112,12 +138,12 @@ open class Node<V>(val x: Int, val y: Int, val value: V) : OldAdjacent() {
         return "Node(x=$x, y=$y, label=$value)"
     }
 
-    fun getNeighborNodes(): List<Node<V>> {
-        return neighbors.map { it as Node<V> }
+    fun getNeighborNodes(): List<OldNode<V>> {
+        return neighbors.map { it as OldNode<V> }
     }
 }
 
-open class Node3d(x: Int, y: Int, val z: Int, label: Char) : Node<Char>(x, y, label) {
+open class Node3d(x: Int, y: Int, val z: Int, label: Char) : OldNode<Char>(x, y, label) {
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
@@ -144,8 +170,16 @@ open class Node3d(x: Int, y: Int, val z: Int, label: Char) : Node<Char>(x, y, la
     }
 }
 
-class IntNode(x: Int, y: Int, c: Char) : Node<Char>(x, y, c) {
+class OldIntNode(x: Int, y: Int, c: Char) : OldNode<Char>(x, y, c) {
     val pos: Pair<Int, Int> = y to x
+    val intValue: Int = if (c.isDigit()) {
+        c.digitToInt()
+    } else {
+        0
+    }
+}
+
+class IntNode(loc: Point2d, c: Char) : Node<Char>(loc, c) {
     val intValue: Int = if (c.isDigit()) {
         c.digitToInt()
     } else {

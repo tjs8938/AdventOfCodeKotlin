@@ -7,14 +7,14 @@ import AdventOfCodeKotlin.util.OldDirection
 import AdventOfCodeKotlin.util.OldGraph
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 import AdventOfCodeKotlin.util.OldMover
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 import java.util.PriorityQueue
 
 class Day16 {
     companion object {
 
-        class MazeState(position: Pair<Int, Int>, direction: OldDirection, val cost: Int, maze: OldGraph<Char, Node<Char>>, val previous: MazeState? = null) :
-            OldMover<Char, Node<Char>>(position, direction, maze), Comparable<MazeState> {
+        class MazeState(position: Pair<Int, Int>, direction: OldDirection, val cost: Int, maze: OldGraph<Char, OldNode<Char>>, val previous: MazeState? = null) :
+            OldMover<Char, OldNode<Char>>(position, direction, maze), Comparable<MazeState> {
             override fun compareTo(other: MazeState): Int {
                 return cost.compareTo(other.cost)
             }
@@ -23,7 +23,7 @@ class Day16 {
         fun part1(puzzle: PuzzleInputProvider): Any {
 
             val mazeInput = puzzle.getAsGrid()
-            val maze = buildGraph(mazeInput, ::Node, { it != '#' })
+            val maze = buildGraph(mazeInput, ::OldNode, { it != '#' })
             val startNode = maze.filterValues { it.value == 'S' }.values.first()
             val endNode = maze.filterValues { it.value == 'E' }.values.first()
             val end = endNode.y to endNode.x
@@ -63,7 +63,7 @@ class Day16 {
 
         fun part2(puzzle: PuzzleInputProvider): Any {
             val mazeInput = puzzle.getAsGrid()
-            val maze = buildGraph(mazeInput, ::Node, { it != '#' })
+            val maze = buildGraph(mazeInput, ::OldNode, { it != '#' })
             val startNode = maze.filterValues { it.value == 'S' }.values.first()
             val endNode = maze.filterValues { it.value == 'E' }.values.first()
             val end = endNode.y to endNode.x

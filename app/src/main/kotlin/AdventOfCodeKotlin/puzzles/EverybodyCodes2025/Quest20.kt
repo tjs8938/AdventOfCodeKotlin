@@ -2,7 +2,7 @@ package AdventOfCodeKotlin.puzzles.EverybodyCodes2025
 
 import AdventOfCodeKotlin.util.OldAdjacent.Companion.buildRouteTable
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
@@ -26,9 +26,9 @@ class Quest20 {
                 ............T............
             """.trimIndent().lines().map { it.toList() }
             val graph = buildGraph(
-                input, ::Node,
+                input, ::OldNode,
                 includePredicate = { it == 'T' },
-                neighborPredicate = { a: Node<*>, b: Node<*> -> a.y == b.y || (a.x % 2 == a.y % 2) }
+                neighborPredicate = { a: OldNode<*>, b: OldNode<*> -> a.y == b.y || (a.x % 2 == a.y % 2) }
             )
             println(graph)
             println(graph.values.sumOf { it.neighbors.size } / 2)
@@ -119,15 +119,15 @@ class Quest20 {
             """
             val input = rawInput.trimIndent().lines().map { it.toList() }
 
-            var tempStart: Node<Char>? = null
-            var tempEnd: Node<Char>? = null
+            var tempStart: OldNode<Char>? = null
+            var tempEnd: OldNode<Char>? = null
             val graph = buildGraph(
-                input, ::Node,
+                input, ::OldNode,
                 includePredicate = { it in listOf('T', 'S', 'E') },
-                neighborPredicate = { a: Node<*>, b: Node<*> -> a.y == b.y || (a.x % 2 == a.y % 2) },
+                neighborPredicate = { a: OldNode<*>, b: OldNode<*> -> a.y == b.y || (a.x % 2 == a.y % 2) },
                 callbacks = mapOf(
-                    'S' to { _: Char, node: Node<Char> -> tempStart = node },
-                    'E' to { _: Char, node: Node<Char> -> tempEnd = node }
+                    'S' to { _: Char, node: OldNode<Char> -> tempStart = node },
+                    'E' to { _: Char, node: OldNode<Char> -> tempEnd = node }
                 )
             )
             val start = tempStart!!
@@ -223,15 +223,15 @@ class Quest20 {
 
             val input = rawInput.trimIndent().lines().map { it.toList() }
 
-            var tempStart: Node<Char>? = null
-            var tempEnd: Node<Char>? = null
+            var tempStart: OldNode<Char>? = null
+            var tempEnd: OldNode<Char>? = null
             val graph = buildGraph(
-                input, ::Node,
+                input, ::OldNode,
                 includePredicate = { it in listOf('T', 'S', 'E') },
-                neighborPredicate = { a: Node<*>, b: Node<*> -> false },
+                neighborPredicate = { a: OldNode<*>, b: OldNode<*> -> false },
                 callbacks = mapOf(
-                    'S' to { _: Char, node: Node<Char> -> tempStart = node },
-                    'E' to { _: Char, node: Node<Char> -> tempEnd = node }
+                    'S' to { _: Char, node: OldNode<Char> -> tempStart = node },
+                    'E' to { _: Char, node: OldNode<Char> -> tempEnd = node }
                 )
             )
             val start = tempStart!!

@@ -5,13 +5,13 @@ import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
 import AdventOfCodeKotlin.puzzles.AoC2022.plus
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 
 class Day08 {
     companion object {
         fun part1(puzzle: PuzzleInputProvider): Any {
             val input = puzzle.getAsGrid()
-            val graph = buildGraph(input, ::Node)
+            val graph = buildGraph(input, ::OldNode)
 
             val antennas = graph.values.filter { it.value != '.' }.groupBy { it.value }
 
@@ -34,7 +34,7 @@ class Day08 {
 
         fun part2(puzzle: PuzzleInputProvider): Any {
             val input = puzzle.getAsGrid()
-            val graph = buildGraph(input, ::Node)
+            val graph = buildGraph(input, ::OldNode)
 
             val antennas = graph.values.filter { it.value != '.' }.groupBy { it.value }
 

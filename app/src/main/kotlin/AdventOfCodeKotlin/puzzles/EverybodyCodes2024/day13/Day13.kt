@@ -1,6 +1,6 @@
 package year2024.day13
 
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 import AdventOfCodeKotlin.util.OldGraph
 import java.util.PriorityQueue
 import kotlin.math.abs
@@ -16,7 +16,7 @@ class Platform(
     x: Int,
     y: Int,
     label: Char
-) : Node<Char>(x, y, label) {
+) : OldNode<Char>(x, y, label) {
 
     val height = try {
         label.digitToInt()

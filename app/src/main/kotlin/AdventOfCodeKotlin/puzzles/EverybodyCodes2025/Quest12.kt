@@ -1,7 +1,7 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodes2025
 
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 
 class Quest12 {
     companion object {
@@ -29,7 +29,7 @@ class Quest12 {
                 99440610237855014199
             """.trimIndent().lines().map { it.trim().toList().map { c -> c.toString().toInt() } }
 
-            val graph = buildGraph(input, ::Node)
+            val graph = buildGraph(input, ::OldNode)
             val blown = mutableSetOf(graph[0 to 0]!!)
             var toProcess = mutableSetOf(graph[0 to 0]!!)
             while (toProcess.isNotEmpty()) {
@@ -120,9 +120,9 @@ class Quest12 {
                 64845760088389615268158512306897925961716400187700961684997879930091457091335335253834706779912781846276523340907579408620780831908375795579999409987333395749910212899999999999
             """.trimIndent().lines().map { it.trim().toList().map { c -> c.toString().toInt() } }
 
-            val graph = buildGraph(input, ::Node)
+            val graph = buildGraph(input, ::OldNode)
             val blown = mutableSetOf(graph[0 to 0]!!, graph[graph.height - 1 to graph.width - 1]!!)
-            var toProcess = mutableSetOf<Node<Int>>()
+            var toProcess = mutableSetOf<OldNode<Int>>()
             toProcess.addAll(blown)
             while (toProcess.isNotEmpty()) {
                 toProcess = toProcess.flatMap { node ->
@@ -244,10 +244,10 @@ class Quest12 {
                 6151149424981744991134114475342566782619921178623628581451113826331123331112714775113992611119372989973698499831965691937391818116356182976495111117991911132114136191111133271611987711583389123812111443
                 6168111111115977967111137672795811111111149636173331111111333865224711111134736412379111111889164438343626575371111111111185118691111169873677692636375326111182146124938638131834311218829228811111181251
             """.trimIndent().lines().map { it.trim().toList().map { c -> c.toString().toInt() } }
-            val graph = buildGraph(input, ::Node)
+            val graph = buildGraph(input, ::OldNode)
 
-            var blownBarrels = setOf<Node<Int>>()
-            fun blowMostBarrels(alreadyBlown: Set<Node<Int>>): Set<Node<Int>> {
+            var blownBarrels = setOf<OldNode<Int>>()
+            fun blowMostBarrels(alreadyBlown: Set<OldNode<Int>>): Set<OldNode<Int>> {
 
                 val results = graph.values
                     .filter { it !in alreadyBlown }

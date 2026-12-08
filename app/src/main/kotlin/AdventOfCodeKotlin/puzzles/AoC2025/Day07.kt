@@ -4,7 +4,7 @@ import AdventOfCodeKotlin.oldframework.ExamplePuzzle
 import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 
 class Day07 {
     companion object {
@@ -13,7 +13,7 @@ class Day07 {
             var sLoc = 0
             val splitters = mutableMapOf<Int, MutableList<Int>>()
 
-            val graph = buildGraph(puzzle.getAsGrid(), ::Node,
+            val graph = buildGraph(puzzle.getAsGrid(), ::OldNode,
                 callbacks = mapOf(
                     'S' to { _, node -> sLoc = node.x },
                     '^' to { _, node -> splitters.getOrPut(node.y, ::mutableListOf).add(node.x) }
@@ -37,7 +37,7 @@ class Day07 {
             var sLoc = 0
             val splitters = mutableMapOf<Int, MutableList<Int>>()
 
-            val graph = buildGraph(puzzle.getAsGrid(), ::Node,
+            val graph = buildGraph(puzzle.getAsGrid(), ::OldNode,
                 callbacks = mapOf(
                     'S' to { _, node -> sLoc = node.x },
                     '^' to { _, node -> splitters.getOrPut(node.y, ::mutableListOf).add(node.x) }

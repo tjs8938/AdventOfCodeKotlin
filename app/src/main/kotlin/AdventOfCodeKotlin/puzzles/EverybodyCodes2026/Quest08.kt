@@ -7,6 +7,7 @@ import AdventOfCodeKotlin.util.Direction
 import AdventOfCodeKotlin.util.Graph
 import AdventOfCodeKotlin.util.HexDirection
 import AdventOfCodeKotlin.util.IntNode
+import AdventOfCodeKotlin.util.OldIntNode
 import AdventOfCodeKotlin.util.Point2d
 
 private class Quest08 : EverybodyCodesPuzzle(2026, 8) {

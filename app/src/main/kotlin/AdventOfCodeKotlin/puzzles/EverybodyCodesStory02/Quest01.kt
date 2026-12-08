@@ -6,7 +6,7 @@ import AdventOfCodeKotlin.puzzles.EverybodyCodesStory02.Quest01.Companion.part3
 import AdventOfCodeKotlin.util.Combinatorics
 import AdventOfCodeKotlin.util.OldGraph
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 import kotlin.math.max
 
 fun main(args: Array<String>) {
@@ -43,7 +43,7 @@ class Quest01 {
                 LLRRLRLLRRLL
             """.trimIndent().split("\n\n").map { it.lines() }
 
-            val grid = buildGraph(board.map { it.toCharArray().toList() }, ::Node, includePredicate = { it != '*' })
+            val grid = buildGraph(board.map { it.toCharArray().toList() }, ::OldNode, includePredicate = { it != '*' })
             val result = instructions.mapIndexed { index, line ->
                 val dest = destForToss(index, board.size, grid, line)
                 //println("Toss: ${index + 1} -> to ${dest / 2 + 1} for ${(dest / 2 + 1) * 2 - (index + 1)} coins")
@@ -55,7 +55,7 @@ class Quest01 {
         private fun destForToss(
             tossSlot: Int,
             boardHeight: Int,
-            grid: OldGraph<Char, Node<Char>>,
+            grid: OldGraph<Char, OldNode<Char>>,
             line: String
         ): Int {
             var current = -1 to (tossSlot * 2)
@@ -207,7 +207,7 @@ class Quest01 {
                 RRRRRRRRRRRRRRRRRRRR
             """.trimIndent().split("\n\n").map { it.lines() }
 
-            val grid = buildGraph(board.map { it.toCharArray().toList() }, ::Node, includePredicate = { it != '*' })
+            val grid = buildGraph(board.map { it.toCharArray().toList() }, ::OldNode, includePredicate = { it != '*' })
             val result = instructions.mapIndexed { index, line ->
                 val slotToScore = (0 until (board[0].length + 1) / 2).map {
                     val dest = destForToss(it, board.size, grid, line)
@@ -269,7 +269,7 @@ class Quest01 {
                 LLLLRLLLRLLLLLLLLLLL
             """.trimIndent().split("\n\n").map { it.lines() }
 
-            val grid = buildGraph(board.map { it.toCharArray().toList() }, ::Node, includePredicate = { it != '*' })
+            val grid = buildGraph(board.map { it.toCharArray().toList() }, ::OldNode, includePredicate = { it != '*' })
             val result = instructions.mapIndexed { index, line ->
                 (0 until (board[0].length + 1) / 2).map {
                     val dest = destForToss(it, board.size, grid, line)

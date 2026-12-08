@@ -8,6 +8,7 @@ import AdventOfCodeKotlin.util.Direction
 import AdventOfCodeKotlin.util.Graph.Companion.buildGraph
 import AdventOfCodeKotlin.util.Mover
 import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 import AdventOfCodeKotlin.util.Point2d
 import kotlin.collections.component1
 import kotlin.collections.component2
@@ -62,10 +63,10 @@ private class Quest10 : EverybodyCodesPuzzle(2026, 10) {
             input.getAsGrid(), ::Node,
             { c -> c != '#' },
             callbacks = mapOf(
-                '^' to { c, node -> ghosts.add(Ghost(Point2d(node.x, node.y), CardinalDirection.NORTH)) },
-                '>' to { c, node -> ghosts.add(Ghost(Point2d(node.x, node.y), CardinalDirection.EAST)) },
-                'v' to { c, node -> ghosts.add(Ghost(Point2d(node.x, node.y), CardinalDirection.SOUTH)) },
-                '<' to { c, node -> ghosts.add(Ghost(Point2d(node.x, node.y), CardinalDirection.WEST)) }
+                '^' to { c, node -> ghosts.add(Ghost(node.loc, CardinalDirection.NORTH)) },
+                '>' to { c, node -> ghosts.add(Ghost(node.loc, CardinalDirection.EAST)) },
+                'v' to { c, node -> ghosts.add(Ghost(node.loc, CardinalDirection.SOUTH)) },
+                '<' to { c, node -> ghosts.add(Ghost(node.loc, CardinalDirection.WEST)) }
             ))
 
         ghosts.forEach { ghost ->

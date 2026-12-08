@@ -42,19 +42,24 @@ private class Quest11 : EverybodyCodesPuzzle(2026, 11) {
         return portals
     }
 
+    fun portalStrainBefore(size: Int, neighborConnections: Int) : Int {
+        val m = (size - 1) / (2 * neighborConnections)
+        val n = size
+
+        var strain = m * (m + 1) * neighborConnections
+        strain += (((n - 1) % (neighborConnections * 2)) * (m + 1))
+        strain *= n
+        return strain
+    }
+
     fun part1(input: String): String {
 
         val portals = parseInput(input, 1)
         val routeTable = Adjacent.buildRouteTable(portals.values.toList())
 
-        val m = portals.size / 2
         val n = portals.size
 
-        val portalStrainBefore = if (n % 2 == 0) {
-            (n.toDouble().pow(3.0) / 4).toInt()
-        } else {
-            n * m * (m + 1)
-        }
+        val portalStrainBefore = portalStrainBefore(n, 1)
         val portalStrainAfter = routeTable.values.sumOf { it.values.sum() }
 
         return (portalStrainBefore - portalStrainAfter).toString()
@@ -63,7 +68,7 @@ private class Quest11 : EverybodyCodesPuzzle(2026, 11) {
         val portals = parseInput(input, 3)
         val routeTable = Adjacent.buildRouteTable(portals.values.toList())
 
-        val portalStrainBefore = routeTable.values.sumOf { it.values.sum() }
+        val portalStrainBefore = portalStrainBefore(portals.size, 3)
 
         val portalStrainAfter = (4 .. portals.size - 3).minOf { dist ->
             portals.entries.minOf { (k, v) ->

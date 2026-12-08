@@ -6,6 +6,7 @@ open class Point2d(val x: Long, val y: Long) {
 
     operator fun plus(other: Point2d) = Point2d(x + other.x, y + other.y)
     operator fun plus(dir: OldDirection) = Point2d(x + dir.dx, y + dir.dy)
+    operator fun minus(other: Point2d) = Point2d(x - other.x, y - other.y)
 
 
     override fun toString(): String {

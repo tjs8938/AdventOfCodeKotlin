@@ -1,7 +1,7 @@
 package year2024.day15
 
 import AdventOfCodeKotlin.util.OldAdjacent
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 import AdventOfCodeKotlin.util.OldGraph
 
 fun main() {
@@ -43,7 +43,7 @@ class Day15 {
             """.trimIndent().split("\n").map { it.toList() }
 
             val allNodes = OldGraph.buildGraph(input,
-                ::Node, { it != '#' })
+                ::OldNode, { it != '#' })
 
             val start = allNodes.entries.first { it.value.y == 0 }.value
             val routeTable = OldAdjacent.buildRouteTable(listOf(start))
@@ -133,7 +133,7 @@ class Day15 {
             """.trimIndent().split("\n").map { it.toList() }
 
             val allNodes = OldGraph.buildGraph(input,
-                ::Node, { it != '#' && it != '~' })
+                ::OldNode, { it != '#' && it != '~' })
 
             val start = allNodes.entries.first { it.value.y == 0 }.value
             val herbs = allNodes.values.filter { it.value in ('A'..'Z') }
@@ -141,7 +141,7 @@ class Day15 {
             var bestPath = Int.MAX_VALUE
             val collected = mutableSetOf<Char>()
 
-            fun collect(lastPoint: Node<Char>, dist: Int, collected: MutableSet<Char>): Unit {
+            fun collect(lastPoint: OldNode<Char>, dist: Int, collected: MutableSet<Char>): Unit {
                 if (dist >= bestPath) return
 
                 val options = herbs.filter { it.value !in collected }
@@ -244,7 +244,7 @@ class Day15 {
             """.trimIndent().split("\n").map { it.toList() }
 
             val allNodes = OldGraph.buildGraph(input,
-                ::Node, { it != '#' && it != '~' })
+                ::OldNode, { it != '#' && it != '~' })
 
             val start = allNodes.entries.first { it.value.y == 0 }.value
             val eee = allNodes[75 to 83]!!
@@ -263,7 +263,7 @@ class Day15 {
                 var bestPath = Int.MAX_VALUE
                 val collected = mutableSetOf<Char>()
 
-                fun collect(lastPoint: Node<Char>, dist: Int, collected: MutableSet<Char>) {
+                fun collect(lastPoint: OldNode<Char>, dist: Int, collected: MutableSet<Char>) {
                     if (dist + routeTable[lastPoint]!![start]!! >= bestPath) return
 
                     val options = herbs.filter { it.value !in collected }

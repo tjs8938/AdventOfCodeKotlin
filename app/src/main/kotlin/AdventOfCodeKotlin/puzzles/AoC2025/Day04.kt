@@ -3,12 +3,12 @@ package AdventOfCodeKotlin.puzzles.AoC2025
 import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 
 class Day04 {
     companion object {
         fun part1(puzzle: PuzzleInputProvider): String {
-            val graph = buildGraph(puzzle.getAsGrid(), ::Node,
+            val graph = buildGraph(puzzle.getAsGrid(), ::OldNode,
                 includePredicate = { it == '@' },
                 neighborPredicate = { _, _ -> true})
             return graph.values.count { it.neighbors.size < 4 }.toString()
@@ -16,7 +16,7 @@ class Day04 {
         fun part2(puzzle: PuzzleInputProvider): String {
 
             val graph = buildGraph(
-                puzzle.getAsGrid(), ::Node,
+                puzzle.getAsGrid(), ::OldNode,
                 includePredicate = { it == '@' },
                 neighborPredicate = { _, _ -> true })
 

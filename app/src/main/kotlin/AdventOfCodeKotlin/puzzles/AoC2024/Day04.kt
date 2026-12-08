@@ -3,14 +3,14 @@ package AdventOfCodeKotlin.puzzles.AoC2024
 import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
 import AdventOfCodeKotlin.puzzles.AoC2022.plus
-import AdventOfCodeKotlin.util.Node
+import AdventOfCodeKotlin.util.OldNode
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 
 class Day04 {
     companion object {
         fun part1(puzzle: PuzzleInputProvider): String {
             val input = puzzle.getAsString().map { it.toList() }
-            val graph = buildGraph(input, ::Node)
+            val graph = buildGraph(input, ::OldNode)
 
             fun findXMAS(start: Pair<Int, Int>, direction: Pair<Int, Int>): Int {
                 var current = start
@@ -40,7 +40,7 @@ class Day04 {
 
         fun part2(puzzle: PuzzleInputProvider): String {
             val input = puzzle.getAsString().map { it.toList() }
-            val graph = buildGraph(input, ::Node)
+            val graph = buildGraph(input, ::OldNode)
 
             fun findXMAS(start: Pair<Int, Int>): Int {
                 var current = start
