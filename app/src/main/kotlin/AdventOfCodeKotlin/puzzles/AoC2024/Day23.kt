@@ -4,7 +4,7 @@ import AdventOfCodeKotlin.oldframework.ExamplePuzzle
 import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
 import AdventOfCodeKotlin.puzzles.AoC2023.pop
-import AdventOfCodeKotlin.util.OldAdjacent
+import AdventOfCodeKotlin.util.deprecated.OldAdjacent
 import AdventOfCodeKotlin.util.Combinatorics.Companion.combinations
 
 

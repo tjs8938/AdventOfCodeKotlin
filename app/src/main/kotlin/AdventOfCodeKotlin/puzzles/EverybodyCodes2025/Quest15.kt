@@ -2,8 +2,8 @@ package AdventOfCodeKotlin.puzzles.EverybodyCodes2025
 
 import AdventOfCodeKotlin.puzzles.AoC2023.pop
 import AdventOfCodeKotlin.util.Combinatorics
-import AdventOfCodeKotlin.util.OldDirection
-import AdventOfCodeKotlin.util.OldMover
+import AdventOfCodeKotlin.util.deprecated.OldDirection
+import AdventOfCodeKotlin.util.deprecated.OldMover
 import AdventOfCodeKotlin.util.OldNode
 import kotlin.math.abs
 

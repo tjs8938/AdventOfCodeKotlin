@@ -2,8 +2,8 @@ package AdventOfCodeKotlin.puzzles.AoC2024
 
 import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
-import AdventOfCodeKotlin.util.OldAdjacent.Companion.buildRouteTable
-import AdventOfCodeKotlin.util.OldDirection
+import AdventOfCodeKotlin.util.deprecated.OldAdjacent.Companion.buildRouteTable
+import AdventOfCodeKotlin.util.deprecated.OldDirection
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 import AdventOfCodeKotlin.util.OldNode
 import kotlin.math.abs

@@ -1,6 +1,6 @@
 package year2024.day15
 
-import AdventOfCodeKotlin.util.OldAdjacent
+import AdventOfCodeKotlin.util.deprecated.OldAdjacent
 import AdventOfCodeKotlin.util.OldNode
 import AdventOfCodeKotlin.util.OldGraph
 

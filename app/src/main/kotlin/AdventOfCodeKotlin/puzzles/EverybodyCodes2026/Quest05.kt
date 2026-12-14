@@ -3,7 +3,7 @@ package AdventOfCodeKotlin.puzzles.EverybodyCodes2026
 import AdventOfCodeKotlin.framework.Example
 import AdventOfCodeKotlin.framework.everybodycodes.EverybodyCodesPuzzle
 import AdventOfCodeKotlin.framework.getAsGrid
-import AdventOfCodeKotlin.util.OldDirection
+import AdventOfCodeKotlin.util.deprecated.OldDirection
 import AdventOfCodeKotlin.util.Point2d
 import kotlin.collections.component1
 import kotlin.collections.component2

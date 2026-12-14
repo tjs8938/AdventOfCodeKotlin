@@ -1,6 +1,6 @@
 package year2024.day14
 
-import AdventOfCodeKotlin.util.OldAdjacent
+import AdventOfCodeKotlin.util.deprecated.OldAdjacent
 import AdventOfCodeKotlin.util.Node3d
 
 fun main() {

@@ -3,10 +3,10 @@ package AdventOfCodeKotlin.puzzles.AoC2024
 import AdventOfCodeKotlin.oldframework.ExamplePuzzle
 import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
-import AdventOfCodeKotlin.util.OldDirection
+import AdventOfCodeKotlin.util.deprecated.OldDirection
 import AdventOfCodeKotlin.util.OldGraph
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
-import AdventOfCodeKotlin.util.OldMover
+import AdventOfCodeKotlin.util.deprecated.OldMover
 import AdventOfCodeKotlin.util.OldNode
 import java.util.PriorityQueue
 

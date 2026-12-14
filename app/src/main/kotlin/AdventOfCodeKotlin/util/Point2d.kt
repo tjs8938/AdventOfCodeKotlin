@@ -1,5 +1,7 @@
 package AdventOfCodeKotlin.util
 
+import AdventOfCodeKotlin.util.deprecated.OldDirection
+
 open class Point2d(val x: Long, val y: Long) {
 
     constructor(x: Int, y: Int) : this(x.toLong(), y.toLong())

@@ -2,7 +2,7 @@ package AdventOfCodeKotlin.puzzles.EverybodyCodesStory03
 
 import AdventOfCodeKotlin.framework.Example
 import AdventOfCodeKotlin.framework.everybodycodes.EverybodyCodesPuzzle
-import AdventOfCodeKotlin.util.OldDirection
+import AdventOfCodeKotlin.util.deprecated.OldDirection
 import AdventOfCodeKotlin.util.Point2d
 
 class Quest02 : EverybodyCodesPuzzle(3, 2) {

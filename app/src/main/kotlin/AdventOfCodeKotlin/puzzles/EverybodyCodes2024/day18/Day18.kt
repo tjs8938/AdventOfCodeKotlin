@@ -1,6 +1,6 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodes2024.day18
 
-import AdventOfCodeKotlin.util.OldAdjacent.Companion.buildRouteTable
+import AdventOfCodeKotlin.util.deprecated.OldAdjacent.Companion.buildRouteTable
 import AdventOfCodeKotlin.util.OldNode
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 

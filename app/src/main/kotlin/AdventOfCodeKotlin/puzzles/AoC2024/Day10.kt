@@ -3,8 +3,8 @@ package AdventOfCodeKotlin.puzzles.AoC2024
 import AdventOfCodeKotlin.oldframework.ExamplePuzzle
 import AdventOfCodeKotlin.oldframework.PuzzleInputProvider
 import AdventOfCodeKotlin.oldframework.Runner
-import AdventOfCodeKotlin.util.OldAdjacent
-import AdventOfCodeKotlin.util.OldAdjacent.Companion.buildRouteTable
+import AdventOfCodeKotlin.util.deprecated.OldAdjacent
+import AdventOfCodeKotlin.util.deprecated.OldAdjacent.Companion.buildRouteTable
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 import AdventOfCodeKotlin.util.OldNode
 

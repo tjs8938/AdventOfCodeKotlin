@@ -3,7 +3,7 @@ package AdventOfCodeKotlin.puzzles.EverybodyCodes2026
 import AdventOfCodeKotlin.framework.Example
 import AdventOfCodeKotlin.framework.everybodycodes.EverybodyCodesPuzzle
 import AdventOfCodeKotlin.framework.getAsString
-import AdventOfCodeKotlin.util.OldDirection
+import AdventOfCodeKotlin.util.deprecated.OldDirection
 
 private class S04Quest02 : EverybodyCodesPuzzle(4, 2) {
     init {

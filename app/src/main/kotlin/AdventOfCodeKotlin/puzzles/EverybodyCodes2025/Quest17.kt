@@ -1,7 +1,7 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodes2025
 
 import AdventOfCodeKotlin.util.OldIntNode
-import AdventOfCodeKotlin.util.OldDirection
+import AdventOfCodeKotlin.util.deprecated.OldDirection
 import AdventOfCodeKotlin.util.OldGraph
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 import java.util.PriorityQueue

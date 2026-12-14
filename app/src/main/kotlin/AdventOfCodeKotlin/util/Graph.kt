@@ -1,5 +1,7 @@
 package AdventOfCodeKotlin.util
 
+import AdventOfCodeKotlin.util.deprecated.OldAdjacent
+
 class OldGraph<V, T : OldNode<V>>(val width: Int, val height: Int) : HashMap<Pair<Int, Int>, T>() {
     companion object {
 

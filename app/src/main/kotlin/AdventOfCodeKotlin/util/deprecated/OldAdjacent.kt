@@ -1,4 +1,4 @@
-package AdventOfCodeKotlin.util
+package AdventOfCodeKotlin.util.deprecated
 
 abstract class OldAdjacent {
 

@@ -1,10 +1,12 @@
-package AdventOfCodeKotlin.util
+package AdventOfCodeKotlin.util.deprecated
 
 import AdventOfCodeKotlin.puzzles.AoC2022.plus
+import AdventOfCodeKotlin.util.OldGraph
+import AdventOfCodeKotlin.util.OldNode
 
 open class OldMover<V, T: OldNode<V>>(var loc: Pair<Int, Int>, var dir: OldDirection, val graph: OldGraph<V, T>? = null) {
     fun move(dir: OldDirection, count: Int = 1) {
-        loc += (dir * count)
+        loc + (dir * count)
     }
 
     fun moveForward(count: Int = 1) {

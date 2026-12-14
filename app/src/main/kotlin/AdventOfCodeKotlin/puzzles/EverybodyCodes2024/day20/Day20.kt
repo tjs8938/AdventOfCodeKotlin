@@ -1,6 +1,6 @@
 package AdventOfCodeKotlin.puzzles.EverybodyCodes2024.day20
 
-import AdventOfCodeKotlin.util.OldAdjacent
+import AdventOfCodeKotlin.util.deprecated.OldAdjacent
 import AdventOfCodeKotlin.util.OldNode
 import AdventOfCodeKotlin.util.OldGraph.Companion.buildGraph
 

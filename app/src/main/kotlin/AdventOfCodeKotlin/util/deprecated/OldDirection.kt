@@ -1,4 +1,4 @@
-package AdventOfCodeKotlin.util
+package AdventOfCodeKotlin.util.deprecated
 
 enum class OldDirection(val dy: Int, val dx: Int) {
     NORTH(-1, 0),
