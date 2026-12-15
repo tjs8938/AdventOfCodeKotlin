@@ -12,7 +12,9 @@ class Day11 : AoCPuzzle(2026, 11) {
 
     abstract class Operation {
         abstract fun apply(value: Long): Long
+        abstract fun apply(value: Pair<Long, Long>): Pair<Long, Long>
         abstract fun reverse(value: Long): Long
+        abstract fun reverse(value: Pair<Long, Long>): Pair<Long, Long>
     }
 
     class AddOperation(val amount: Long) : Operation() {
@@ -22,6 +24,14 @@ class Day11 : AoCPuzzle(2026, 11) {
 
         override fun reverse(value: Long): Long {
             return value - amount
+        }
+
+        override fun apply(value: Pair<Long, Long>): Pair<Long, Long> {
+            return Pair(value.first + amount, value.second + amount)
+        }
+
+        override fun reverse(value: Pair<Long, Long>): Pair<Long, Long> {
+            return Pair(value.first - amount, value.second - amount)
         }
     }
 
@@ -33,9 +43,81 @@ class Day11 : AoCPuzzle(2026, 11) {
         override fun reverse(value: Long): Long {
             return amount - value
         }
+
+        override fun apply(value: Pair<Long, Long>): Pair<Long, Long> {
+            return Pair(amount - value.second + 1, amount - value.first + 1)
+        }
+
+        override fun reverse(value: Pair<Long, Long>): Pair<Long, Long> {
+            return Pair(amount - value.second + 1, amount - value.first + 1)
+        }
     }
 
-    fun parseInput(input: String): List<Pair<Operation, (Long) -> Boolean>> {
+    abstract class AccCondition {
+        abstract fun test(value: Long): Boolean
+        abstract fun filterAppliesToRange(value: Pair<Long, Long>): Pair<Long, Long>?
+        abstract fun filterNotAppliesToRange(value: Pair<Long, Long>): Pair<Long, Long>?
+    }
+
+    class GreaterThanCondition(val threshold: Long) : AccCondition() {
+        override fun test(value: Long): Boolean {
+            return value > threshold
+        }
+
+        override fun filterAppliesToRange(value: Pair<Long, Long>): Pair<Long, Long>? {
+            return if (value.second - 1 > threshold) {
+                Pair(maxOf(value.first, threshold + 1), value.second)
+            } else {
+                null
+            }
+        }
+
+        override fun filterNotAppliesToRange(value: Pair<Long, Long>): Pair<Long, Long>? {
+            return if (value.first <= threshold) {
+                Pair(value.first, minOf(value.second, threshold + 1))
+            } else {
+                null
+            }
+        }
+    }
+
+    class LessThanCondition(val threshold: Long) : AccCondition() {
+        override fun test(value: Long): Boolean {
+            return value < threshold
+        }
+
+        override fun filterAppliesToRange(value: Pair<Long, Long>): Pair<Long, Long>? {
+            return if (value.first < threshold) {
+                Pair(value.first, minOf(value.second, threshold))
+            } else {
+                null
+            }
+        }
+
+        override fun filterNotAppliesToRange(value: Pair<Long, Long>): Pair<Long, Long>? {
+            return if (value.second > threshold) {
+                Pair(maxOf(value.first, threshold), value.second)
+            } else {
+                null
+            }
+        }
+    }
+
+    class AlwaysTrueCondition() : AccCondition() {
+        override fun test(value: Long): Boolean {
+            return true
+        }
+
+        override fun filterAppliesToRange(value: Pair<Long, Long>): Pair<Long, Long> {
+            return value
+        }
+
+        override fun filterNotAppliesToRange(value: Pair<Long, Long>): Pair<Long, Long>? {
+            return null
+        }
+    }
+
+    fun parseInput(input: String): List<Pair<Operation, AccCondition>> {
         return input.getAsString().map { line ->
             val parts = line.split(" if ")
             val operation = parts[0].split(" ")
@@ -47,10 +129,10 @@ class Day11 : AoCPuzzle(2026, 11) {
                 else -> throw IllegalArgumentException("Unknown operation: ${operation[3]}")
             }
 
-            val condFunc: (Long) -> Boolean = when (condition[1]) {
-                ">" -> { a -> a > condition[2].toLong() }
-                "<" -> { a -> a < condition[2].toLong() }
-                else -> { _ -> true }
+            val condFunc: AccCondition = when (condition[1]) {
+                ">" -> GreaterThanCondition(condition[2].toLong())
+                "<" -> LessThanCondition(condition[2].toLong())
+                else -> AlwaysTrueCondition()
             }
 
             Pair(opFunc, condFunc)
@@ -62,11 +144,11 @@ class Day11 : AoCPuzzle(2026, 11) {
         return calc(2026L, funcs).toString()
     }
 
-    fun calc(acc: Long, funcs: List<Pair<Operation, (Long) -> Boolean>>, startIndex: Int = 0): Long {
+    fun calc(acc: Long, funcs: List<Pair<Operation, AccCondition>>, startIndex: Int = 0): Long {
         var result = acc
         for (i in startIndex until funcs.size) {
             val (opFunc, condFunc) = funcs[i]
-            if (condFunc(result)) {
+            if (condFunc.test(result)) {
                 result = opFunc.apply(result)
             }
         }
@@ -75,22 +157,33 @@ class Day11 : AoCPuzzle(2026, 11) {
 
     fun part2(input: String): String {
         val funcs = parseInput(input)
-        var options = setOf(2026L)
+        var options = listOf(2026L to 2027L)
         for (i in funcs.indices.reversed()) {
             val (opFunc, condFunc) = funcs[i]
-            options = options.flatMap { option ->
-                val rev = opFunc.reverse(option)
-                val result = listOf(option, rev)
-                result.filter {
-                    !condFunc(it) || opFunc.apply(it) == option
+            val optionsList = mutableListOf<Pair<Long, Long>>()
+            options.flatMap { option ->
+                val newOptions = mutableListOf<Pair<Long, Long>>()
+                condFunc.filterNotAppliesToRange(option)?.let { newOptions.add(it) }
+                val reversed = opFunc.reverse(option)
+                condFunc.filterAppliesToRange(reversed)?.let { newOptions.add(it) }
+                newOptions
+            }
+                .sortedBy { it.first }
+                .forEach { newOption ->
+
+                if (optionsList.isNotEmpty() && newOption.first <= optionsList.last().second) {
+                    val oldLast = optionsList.removeLast()
+                    optionsList.add(oldLast.first to maxOf(oldLast.second, newOption.second))
+                } else {
+                    optionsList.add(newOption)
                 }
-            }.toSet()
-            println("After processing function $i, options: ${options.sorted()}")
+            }
+            options = optionsList
         }
 
         return options
-            .filter { calc(it, funcs) == 2026L }
-            .size.toString()
+            .sumOf { it.second - it.first }
+            .toString()
     }
 }
 
