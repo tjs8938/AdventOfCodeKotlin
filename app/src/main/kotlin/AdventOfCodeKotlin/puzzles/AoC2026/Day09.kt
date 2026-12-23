@@ -5,6 +5,7 @@ import AdventOfCodeKotlin.framework.adventofcode.AoCPuzzle
 import AdventOfCodeKotlin.framework.getAsGrid
 import AdventOfCodeKotlin.util.CardinalDirection
 import AdventOfCodeKotlin.util.Combinatorics
+import AdventOfCodeKotlin.util.Direction
 import AdventOfCodeKotlin.util.Point2d
 
 class Day09 : AoCPuzzle(2026, 9) {
@@ -40,6 +41,10 @@ class Day09 : AoCPuzzle(2026, 9) {
     )
 
     fun part1(input: String): String {
+        return processCircuit(input)
+    }
+
+    fun processCircuit(input: String, tryHarder: Boolean = false): String {
         val traces = parseInput(input)
 
         var damaged = traces.filter { (_, c) -> c == '.' }.keys.toMutableSet()
@@ -47,33 +52,54 @@ class Day09 : AoCPuzzle(2026, 9) {
         while (damaged.isNotEmpty() && progress) {
             progress = false
             damaged.forEach { loc ->
-                var connections = Combinatorics.combinations(CardinalDirection.NORTH.entries(), 2)
-                    .mapNotNull { (dir1, dir2) ->
-                        val c1 = traces[loc + dir1]
-                        val c2 = traces[loc + dir2]
 
-                        if (c1 != null && c2 != null &&
-                            connectionOptions[dir1]!!.contains(c1) &&
-                            connectionOptions[dir2]!!.contains(c2)) {
-
-                            connectionPairs[setOf(dir1, dir2)]!! to (c1 != '.' && c2 != '.')
-                        } else {
-                            null
+                val mustConnect = mutableSetOf<CardinalDirection>()
+                val canConnect = mutableSetOf<CardinalDirection>()
+                CardinalDirection.NORTH.entries().forEach { dir ->
+                    val c = traces[loc + dir]
+                    if (c != null && connectionOptions[dir]!!.contains(c)) {
+                        canConnect.add(dir as CardinalDirection)
+                        if (c != '.') {
+                            mustConnect.add(dir)
                         }
                     }
-
-                if (connections.size == 1) {
-                    traces[loc] = connections.first().first
-                    progress = true
                 }
-                connections = connections.filter { it.second }
-                if (connections.size == 1) {
-                    traces[loc] = connections.first().first
+
+                if (canConnect.size == 2) {
+                    traces[loc] = connectionPairs[canConnect]!!
                     progress = true
+                } else if (mustConnect.size == 2) {
+                    traces[loc] = connectionPairs[mustConnect]!!
+                    progress = true
+                } else if (mustConnect.size > 2) {
+                    throw IllegalStateException("Too many must-connect directions at $loc: $mustConnect")
+                } else if (canConnect.size < 2) {
+                    throw IllegalStateException("Not enough can-connect directions at $loc: $canConnect")
+                } else if (mustConnect.size == 1 && tryHarder) {
+                    val mover = TraceMover(traces)
+                    val mustConnectDir = mustConnect.first()
+                    val otherEnd = mover.findDamagedTrace(loc + mustConnectDir, mustConnectDir)
+                    val remainingOptions = canConnect.filter { it != mustConnectDir && it != (otherEnd - loc) }
+                    if (remainingOptions.size == 1) {
+                        traces[loc] = connectionPairs[setOf(mustConnectDir, remainingOptions.first())]!!
+                        progress = true
+                    }
                 }
             }
 
             damaged = traces.filter { (_, c) -> c == '.' }.keys.toMutableSet()
+        }
+
+        if (isDebugEnabled()) {
+            println("Final traces:")
+            val maxX = traces.keys.maxOf { it.x }
+            val maxY = traces.keys.maxOf { it.y }
+            for (y in 0..maxY) {
+                for (x in 0..maxX) {
+                    print(traces[Point2d(x, y)] ?: '#')
+                }
+                println()
+            }
         }
 
         return traces.map { (loc, c) -> traceCosts[c]!! * (1 + loc.y + (loc.x * 1000)) }.sum().toString()
@@ -113,43 +139,7 @@ class Day09 : AoCPuzzle(2026, 9) {
     }
 
     fun part2(input: String): String {
-        val traces = parseInput(input)
-
-        var damaged = traces.filter { (_, c) -> c == '.' }.keys.toMutableSet()
-        var progress = true
-        while (damaged.isNotEmpty() && progress) {
-            progress = false
-            damaged.forEach { loc ->
-                var connections = Combinatorics.combinations(CardinalDirection.NORTH.entries(), 2)
-                    .mapNotNull { (dir1, dir2) ->
-                        val c1 = traces[loc + dir1]
-                        val c2 = traces[loc + dir2]
-
-                        if (c1 != null && c2 != null &&
-                            connectionOptions[dir1]!!.contains(c1) &&
-                            connectionOptions[dir2]!!.contains(c2)) {
-
-                            connectionPairs[setOf(dir1, dir2)]!! to (c1 != '.' && c2 != '.')
-                        } else {
-                            null
-                        }
-                    }
-
-                if (connections.size == 1) {
-                    traces[loc] = connections.first().first
-                    progress = true
-                }
-                connections = connections.filter { it.second }
-                if (connections.size == 1) {
-                    traces[loc] = connections.first().first
-                    progress = true
-                }
-            }
-
-            damaged = traces.filter { (_, c) -> c == '.' }.keys.toMutableSet()
-        }
-
-        return traces.map { (loc, c) -> traceCosts[c]!! * (1 + loc.y + (loc.x * 1000)) }.sum().toString()
+        return processCircuit(input, tryHarder = true)
     }
 }
 
@@ -184,6 +174,42 @@ fun main() {
             """.trimIndent()
         )
     )
+
+    val part2ex1 = Example(
+        "662985",
+        """
+                F-7#F7
+                L.....
+                F..JF.
+                L..7..
+                F.....
+                L-J#LJ
+            """.trimIndent()
+    )
+    part2ex1.additionalData = mutableMapOf("debug" to true)
+    puzzle.addExample(
+        2, part2ex1
+    )
+
+    puzzle.addExample(
+        2, Example(
+            "2663193",
+            """
+                ..........
+                .|.F..|...
+                ..|....-..
+                ...L.F-..J
+                L...#...-.
+                .....-...|
+                ..7#L..|..
+                |.........
+                ..||..-.-.
+                ..........
+            """.trimIndent()
+        )
+    )
+
+
 
     puzzle.execute()
 }

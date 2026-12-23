@@ -17,9 +17,7 @@ open class Point2d(val x: Long, val y: Long) {
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
-        if (javaClass != other?.javaClass) return false
-
-        other as Point2d
+        if (other !is Point2d) return false
 
         if (x != other.x) return false
         if (y != other.y) return false
