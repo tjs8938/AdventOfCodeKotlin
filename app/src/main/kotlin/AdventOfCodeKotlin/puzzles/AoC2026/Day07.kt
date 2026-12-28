@@ -3,6 +3,8 @@ package AdventOfCodeKotlin.puzzles.AoC2026
 import AdventOfCodeKotlin.framework.Example
 import AdventOfCodeKotlin.framework.adventofcode.AoCPuzzle
 import AdventOfCodeKotlin.framework.getAsString
+import AdventOfCodeKotlin.util.LinearAlgebra
+import AdventOfCodeKotlin.util.LinearFunction
 import AdventOfCodeKotlin.util.Point2d
 import org.jetbrains.kotlinx.multik.api.linalg.solve
 import org.jetbrains.kotlinx.multik.api.mk
@@ -12,13 +14,12 @@ import kotlin.collections.mapOf
 
 class Day07 : AoCPuzzle(2026, 7) {
     init {
-//        funcPart1 = ::part1
+        funcPart1 = ::part1
         funcPart2 = ::part2
     }
 
     abstract class LocationProvider(val id: String) {
-        abstract fun getLocationProvider(): Pair<Map<String, Double>, Point2d>
-        abstract fun getLocationNames(): List<String>
+        abstract fun createLinearFunction(): LinearFunction
     }
 
     class Constant(id: String, str: String) :
@@ -31,12 +32,12 @@ class Day07 : AoCPuzzle(2026, 7) {
             loc = Point2d(parts[0].toInt(), parts[1].toInt())
         }
 
-        override fun getLocationProvider(): Pair<Map<String, Double>, Point2d> {
-            return mapOf(id to 1.0) to loc
-        }
-
-        override fun getLocationNames(): List<String> {
-            return listOf(id)
+        override fun createLinearFunction(): LinearFunction {
+            val function = LinearFunction()
+            function.coefficients[id] = 1.0
+            function.constants["x"] = loc.x.toDouble()
+            function.constants["y"] = loc.y.toDouble()
+            return function
         }
     }
 
@@ -52,12 +53,13 @@ class Day07 : AoCPuzzle(2026, 7) {
             offset = Point2d(offsetParts[0].toInt(), offsetParts[1].toInt())
         }
 
-        override fun getLocationProvider(): Pair<Map<String, Double>, Point2d> {
-            return mapOf(id to 1.0, referenceId to -1.0) to offset
-        }
-
-        override fun getLocationNames(): List<String> {
-            return listOf(id, referenceId)
+        override fun createLinearFunction(): LinearFunction {
+            val function = LinearFunction()
+            function.coefficients[id] = 1.0
+            function.coefficients[referenceId] = -1.0
+            function.constants["x"] = offset.x.toDouble()
+            function.constants["y"] = offset.y.toDouble()
+            return function
         }
     }
 
@@ -73,12 +75,14 @@ class Day07 : AoCPuzzle(2026, 7) {
             referenceId2 = parts[1]
         }
 
-        override fun getLocationProvider(): Pair<Map<String, Double>, Point2d> {
-            return mapOf(id to 1.0, referenceId1 to -0.5, referenceId2 to -0.5) to Point2d(0, 0)
-        }
-
-        override fun getLocationNames(): List<String> {
-            return listOf(id, referenceId1, referenceId2)
+        override fun createLinearFunction(): LinearFunction {
+            val function = LinearFunction()
+            function.coefficients[id] = 1.0
+            function.coefficients[referenceId1] = -0.5
+            function.coefficients[referenceId2] = -0.5
+            function.constants["x"] = 0.0
+            function.constants["y"] = 0.0
+            return function
         }
     }
 
@@ -121,56 +125,13 @@ class Day07 : AoCPuzzle(2026, 7) {
     }
 
     fun findItem(item: String, input: String): String {
-        val locationProviders = parseInput(input).toMutableList()
+        val linearFunctions = parseInput(input).toMutableList()
+        val matrix = LinearAlgebra()
+        matrix.functions.addAll(linearFunctions.map { it.createLinearFunction() })
 
-        var needsEquation = mutableListOf(item)
-        val equationProviders = mutableListOf<LocationProvider>()
-        val foundEquation = mutableListOf<String>(item)
-        while (needsEquation.isNotEmpty()) {
-            val nextVariable = needsEquation.removeFirst()
+        val solvingFunction = matrix.solveFor(item)
 
-            val nextEquations =
-                locationProviders.filter { it.getLocationNames().contains(nextVariable) && it !in equationProviders }
-
-            nextEquations.forEach {
-                equationProviders.add(it)
-                it.getLocationNames().forEach { name ->
-                    if (name !in foundEquation) {
-                        if (name !in needsEquation) {
-                            needsEquation.add(name)
-                            foundEquation.add(name)
-                        }
-                    }
-                }
-            }
-        }
-
-        val xConstants = mutableListOf<Double>()
-        val yConstants = mutableListOf<Double>()
-
-        equationProviders.forEach { locationProvider ->
-            val (_, offset) = locationProvider.getLocationProvider()
-            xConstants.add(offset.x.toDouble())
-            yConstants.add(offset.y.toDouble())
-        }
-
-        val coefficients = equationProviders.map { provider ->
-            foundEquation.map { name ->
-                val (coefficients, _) = provider.getLocationProvider()
-                coefficients.getOrDefault(name, 0.0)
-            }
-        }
-
-        val xEquations = mk.ndarray(coefficients)
-        val yEquations = mk.ndarray(coefficients)
-
-        val xAnswers = mk.ndarray(xConstants)
-        val yAnswers = mk.ndarray(yConstants)
-
-        val xFinal = mk.linalg.solve(xEquations, xAnswers)
-        val yFinal = mk.linalg.solve(yEquations, yAnswers)
-
-        return "${xFinal[0].toLong()},${yFinal[0].toLong()}"
+        return "${solvingFunction.constants["x"]?.toLong()},${solvingFunction.constants["y"]?.toLong()}"
     }
 }
 
