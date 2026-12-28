@@ -4,24 +4,21 @@ import AdventOfCodeKotlin.framework.Example
 import AdventOfCodeKotlin.framework.adventofcode.AoCPuzzle
 import AdventOfCodeKotlin.framework.getAsString
 import AdventOfCodeKotlin.util.Point2d
+import org.jetbrains.kotlinx.multik.api.linalg.solve
+import org.jetbrains.kotlinx.multik.api.mk
+import org.jetbrains.kotlinx.multik.api.ndarray
+import org.jetbrains.kotlinx.multik.ndarray.data.get
 import kotlin.collections.mapOf
 
 class Day07 : AoCPuzzle(2026, 7) {
     init {
-        funcPart1 = ::part1
+//        funcPart1 = ::part1
         funcPart2 = ::part2
     }
 
     abstract class LocationProvider(val id: String) {
-        abstract fun getLocation(locationProviders: Map<String, Point2d>): Point2d
-
-        open fun getRequirements() : List<String> {
-            return emptyList()
-        }
-
-        open fun getAltProviders(): List<LocationProvider> {
-            return emptyList()
-        }
+        abstract fun getLocationProvider(): Pair<Map<String, Double>, Point2d>
+        abstract fun getLocationNames(): List<String>
     }
 
     class Constant(id: String, str: String) :
@@ -34,8 +31,12 @@ class Day07 : AoCPuzzle(2026, 7) {
             loc = Point2d(parts[0].toInt(), parts[1].toInt())
         }
 
-        override fun getLocation(locationProviders: Map<String, Point2d>): Point2d {
-            return loc
+        override fun getLocationProvider(): Pair<Map<String, Double>, Point2d> {
+            return mapOf(id to 1.0) to loc
+        }
+
+        override fun getLocationNames(): List<String> {
+            return listOf(id)
         }
     }
 
@@ -51,26 +52,12 @@ class Day07 : AoCPuzzle(2026, 7) {
             offset = Point2d(offsetParts[0].toInt(), offsetParts[1].toInt())
         }
 
-        constructor(
-            id: String,
-            referenceId: String,
-            offset: Point2d
-        ) : super(id) {
-            this.referenceId = referenceId
-            this.offset = offset
+        override fun getLocationProvider(): Pair<Map<String, Double>, Point2d> {
+            return mapOf(id to 1.0, referenceId to -1.0) to offset
         }
 
-        override fun getLocation(locationProviders: Map<String, Point2d>): Point2d {
-            val referenceLoc = locationProviders[referenceId]
-            return referenceLoc?.let { it + offset } ?: Point2d(0, 0)
-        }
-
-        override fun getAltProviders(): List<LocationProvider> {
-            return listOf(Offset(referenceId, id, Point2d(-offset.x, -offset.y)))
-        }
-
-        override fun getRequirements(): List<String> {
-            return listOf(referenceId)
+        override fun getLocationNames(): List<String> {
+            return listOf(id, referenceId)
         }
     }
 
@@ -86,38 +73,12 @@ class Day07 : AoCPuzzle(2026, 7) {
             referenceId2 = parts[1]
         }
 
-        override fun getLocation(locationProviders: Map<String, Point2d>): Point2d {
-            val loc1 = locationProviders[referenceId1]!!
-            val loc2 = locationProviders[referenceId2]!!
-            return Point2d((loc1.x + loc2.x) / 2, (loc1.y + loc2.y) / 2)
+        override fun getLocationProvider(): Pair<Map<String, Double>, Point2d> {
+            return mapOf(id to 1.0, referenceId1 to -0.5, referenceId2 to -0.5) to Point2d(0, 0)
         }
 
-        override fun getAltProviders(): List<LocationProvider> {
-            return listOf(
-                Unbetween(referenceId2, referenceId1, id),
-                Unbetween(referenceId1, referenceId2, id)
-            )
-        }
-
-        override fun getRequirements(): List<String> {
-            return listOf(referenceId1, referenceId2)
-        }
-    }
-
-    class Unbetween(
-        id: String,
-        val outside: String,
-        val middle: String
-    ) : LocationProvider(id) {
-
-        override fun getLocation(locationProviders: Map<String, Point2d>): Point2d {
-            val out = locationProviders[outside]!!
-            val mid = locationProviders[middle]!!
-            return Point2d(2 * mid.x - out.x, 2 * mid.y - out.y)
-        }
-
-        override fun getRequirements(): List<String> {
-            return listOf(outside, middle)
+        override fun getLocationNames(): List<String> {
+            return listOf(id, referenceId1, referenceId2)
         }
     }
 
@@ -131,8 +92,10 @@ class Day07 : AoCPuzzle(2026, 7) {
         val locationProviders = mutableListOf<LocationProvider>()
         input.getAsString()
             .sortedWith { string, string1 ->
-                val op1Value = if (string.contains("is at")) 0 else if (string.contains("is +") || string.contains("is -")) 1 else 2
-                val op2Value = if (string1.contains("is at")) 0 else if (string1.contains("is +") || string1.contains("is -")) 1 else 2
+                val op1Value =
+                    if (string.contains("is at")) 0 else if (string.contains("is +") || string.contains("is -")) 1 else 2
+                val op2Value =
+                    if (string1.contains("is at")) 0 else if (string1.contains("is +") || string1.contains("is -")) 1 else 2
                 if (op1Value == op2Value) {
                     string.compareTo(string1)
                 } else {
@@ -145,9 +108,6 @@ class Day07 : AoCPuzzle(2026, 7) {
                     ?: throw IllegalStateException("No builder found for line: $line")
                 val locationProvider = builder(id, line)
                 locationProviders.add(locationProvider)
-                locationProvider.getAltProviders().forEach { altProvider ->
-                    locationProviders.add(altProvider)
-                }
             }
         return locationProviders
     }
@@ -161,32 +121,56 @@ class Day07 : AoCPuzzle(2026, 7) {
     }
 
     fun findItem(item: String, input: String): String {
-        val locationProviders = parseInput(input)
-        val locationMap = mutableMapOf<String, Point2d>()
-        val grouping = locationProviders.groupBy { it.id }.toMutableMap()
+        val locationProviders = parseInput(input).toMutableList()
 
-        while (item !in locationMap) {
-            val readyProviders = grouping.filter { (_, providers) ->
-                providers.any { provider ->
-                    provider.getRequirements().all { it in locationMap }
-                }
-            }
+        var needsEquation = mutableListOf(item)
+        val equationProviders = mutableListOf<LocationProvider>()
+        val foundEquation = mutableListOf<String>(item)
+        while (needsEquation.isNotEmpty()) {
+            val nextVariable = needsEquation.removeFirst()
 
-            if (readyProviders.isEmpty()) {
-                throw IllegalStateException("No ready providers found, but X is not in locationMap")
-            }
+            val nextEquations =
+                locationProviders.filter { it.getLocationNames().contains(nextVariable) && it !in equationProviders }
 
-            readyProviders.forEach { (id, providers) ->
-                val provider = providers.firstOrNull { it.getRequirements().all { it in locationMap } }
-                if (provider != null) {
-                    val loc = provider.getLocation(locationMap)
-                    locationMap[id] = loc
-                    grouping.remove(id)
+            nextEquations.forEach {
+                equationProviders.add(it)
+                it.getLocationNames().forEach { name ->
+                    if (name !in foundEquation) {
+                        if (name !in needsEquation) {
+                            needsEquation.add(name)
+                            foundEquation.add(name)
+                        }
+                    }
                 }
             }
         }
 
-        return locationMap[item]!!.let { "${it.x},${it.y}" }
+        val xConstants = mutableListOf<Double>()
+        val yConstants = mutableListOf<Double>()
+
+        equationProviders.forEach { locationProvider ->
+            val (_, offset) = locationProvider.getLocationProvider()
+            xConstants.add(offset.x.toDouble())
+            yConstants.add(offset.y.toDouble())
+        }
+
+        val coefficients = equationProviders.map { provider ->
+            foundEquation.map { name ->
+                val (coefficients, _) = provider.getLocationProvider()
+                coefficients.getOrDefault(name, 0.0)
+            }
+        }
+
+        val xEquations = mk.ndarray(coefficients)
+        val yEquations = mk.ndarray(coefficients)
+
+        val xAnswers = mk.ndarray(xConstants)
+        val yAnswers = mk.ndarray(yConstants)
+
+        val xFinal = mk.linalg.solve(xEquations, xAnswers)
+        val yFinal = mk.linalg.solve(yEquations, yAnswers)
+
+        return "${xFinal[0].toLong()},${yFinal[0].toLong()}"
     }
 }
 
