@@ -5,10 +5,13 @@ import AdventOfCodeKotlin.framework.adventofcode.AoCPuzzle
 import AdventOfCodeKotlin.framework.getAsGrid
 import AdventOfCodeKotlin.util.Adjacent
 import AdventOfCodeKotlin.util.CardinalDirection
+import AdventOfCodeKotlin.util.Direction
 import AdventOfCodeKotlin.util.Graph
 import AdventOfCodeKotlin.util.Node
 import AdventOfCodeKotlin.util.Point2d
 import java.time.Instant
+import java.util.PriorityQueue
+import kotlin.math.abs
 
 class Day10 : AoCPuzzle(2026, 10) {
     init {
@@ -35,6 +38,48 @@ class Day10 : AoCPuzzle(2026, 10) {
         }
     }
 
+    class RobotState(val locs: List<Point2d>, val targets: List<Point2d>) : Comparable<RobotState> {
+
+        var steps = 0
+        var previous: RobotState? = null
+
+//        constructor(dir: Direction, previous: RobotState) : this(previous.locs, previous.targets) {
+//            this.previous = previous
+//            this.steps = previous.steps + 1
+//
+//            val newLocations = next.locs.map {
+//                if (it + dir in graph.keys) it + dir else it
+//            }
+//        }
+
+        override fun equals(other: Any?): Boolean {
+            if (this === other) return true
+            if (other !is RobotState) return false
+
+            if (locs != other.locs) return false
+
+            return true
+        }
+
+        override fun hashCode(): Int {
+            return locs.hashCode()
+        }
+
+        fun minStepCount(): Long {
+            return locs.zip(targets).maxOf { (loc, target) ->
+                abs(loc.x - target.x) + abs(loc.y - target.y)
+            } + steps
+        }
+
+        override fun compareTo(other: RobotState): Int {
+            return minStepCount().compareTo(other.minStepCount())
+        }
+
+        fun finished(): Boolean {
+            return locs == targets
+        }
+    }
+
     fun calcRobotInstructionsBroadcast(input: String): Long {
         val robots = mutableListOf<Point2d>()
         val shelters = mutableListOf<Point2d>()
@@ -46,32 +91,35 @@ class Day10 : AoCPuzzle(2026, 10) {
                 'S' to { _, node -> shelters.add(node.loc) })
         )
 
-        val previous = mutableSetOf(robots.joinToString { it.toString() })
-        var queue = listOf(robots.toList())
-        var distance = 0L
+        val queue = PriorityQueue<RobotState>()
+        val firstRobotState = RobotState(robots, shelters)
+        val previous = mutableMapOf(firstRobotState to 0).withDefault { Int.MAX_VALUE }
+        queue.add(firstRobotState)
 
-        var startTime = Instant.now()
         while (queue.isNotEmpty()) {
-            queue = queue.flatMap { robotLocations ->
-                CardinalDirection.NORTH.entries().map { dir ->
-                    robotLocations.map {
-                        if (it + dir in graph.keys) it + dir else it
-                    }
+            val next = queue.poll()
+            CardinalDirection.NORTH.entries().forEach { dir ->
+                val newLocations = next.locs.map {
+                    if (it + dir in graph.keys) it + dir else it
                 }
-            }.filter { it.joinToString { it.toString() } !in previous }
-            previous.addAll(queue.map { it.joinToString { it.toString() } })
-            distance++
+                val newState = RobotState(newLocations, shelters)
 
-            println("Distance: $distance, queue size: ${queue.size}, previous size: ${previous.size}, elapsed time: ${Instant.now().epochSecond - startTime.epochSecond} seconds")
-            startTime = Instant.now()
-            if (queue.any { it == shelters }) {
-                break
+                newState.steps = next.steps + 1
+                if (newState.finished()) {
+                    previous[newState] = minOf(previous.getValue(newState), newState.steps)
+                    queue.removeIf { it.minStepCount() >= newState.minStepCount() }
+                }
+                if (newState.steps < previous.getValue(newState)) {
+                    queue.add(newState)
+                    previous[newState] = newState.steps
+                }
             }
         }
 
-        println("Complete\n")
-
-        return distance
+        val complete = RobotState(shelters, shelters)
+        val minSteps = previous.getValue(complete)
+        println("Min steps: $minSteps")
+        return minSteps.toLong()
     }
 
     fun part1(input: String): String {
